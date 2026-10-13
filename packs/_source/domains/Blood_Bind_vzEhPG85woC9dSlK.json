@@ -20,7 +20,16 @@
         "actionType": "action",
         "triggers": [],
         "areas": [],
-        "cost": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": true
+          }
+        ],
         "uses": {
           "value": null,
           "max": "",
@@ -28,9 +37,8 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {},
-          "includeBase": false,
-          "direct": false
+          "main": null,
+          "resources": {}
         },
         "target": {
           "type": "any",
@@ -65,43 +73,6 @@
         "name": "",
         "range": ""
       },
-      "viqrhMi8Ucd1yJhb": {
-        "type": "effect",
-        "_id": "viqrhMi8Ucd1yJhb",
-        "systemPath": "actions",
-        "baseAction": false,
-        "description": "",
-        "chatDisplay": true,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "actionType": "action",
-        "triggers": [],
-        "areas": [],
-        "cost": [
-          {
-            "scalable": false,
-            "key": "stress",
-            "value": 1,
-            "itemId": null,
-            "step": null,
-            "consumeOnSuccess": false
-          }
-        ],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "effects": [],
-        "target": {
-          "type": "any",
-          "amount": null
-        },
-        "name": "Mark Stress",
-        "range": ""
-      },
       "33MQoWyBvRuBPp33": {
         "type": "damage",
         "_id": "33MQoWyBvRuBPp33",
@@ -123,7 +94,8 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {
+          "main": null,
+          "resources": {
             "stress": {
               "applyTo": "stress",
               "resultBased": false,
@@ -150,9 +122,7 @@
               "base": false,
               "type": []
             }
-          },
-          "includeBase": false,
-          "direct": false
+          }
         },
         "target": {
           "type": "any",
@@ -184,16 +154,16 @@
       "disabled": false,
       "img": "icons/magic/life/heart-cross-blue.webp",
       "description": "<p>Blood Bind</p>",
-      "transfer": true,
+      "transfer": false,
       "statuses": [
-        "restrain",
+        "restrained",
         "vulnerable"
       ],
       "system": {
         "changes": [],
         "duration": {
-          "description": "",
-          "type": ""
+          "type": "temporary",
+          "description": ""
         },
         "rangeDependence": null,
         "stacking": null,

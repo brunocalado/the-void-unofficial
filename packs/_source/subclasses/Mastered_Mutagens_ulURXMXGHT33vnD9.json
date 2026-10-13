@@ -66,7 +66,7 @@
           }
         ],
         "target": {
-          "type": "any",
+          "type": "self",
           "amount": null
         },
         "name": "Steelflesh",
@@ -161,23 +161,16 @@
       "system": {
         "changes": [
           {
-            "type": "armor",
-            "phase": "initial",
-            "value": {
-              "current": 0,
-              "max": "0",
-              "interaction": "none",
-              "damageThresholds": {
-                "major": "0",
-                "severe": "1"
-              }
-            },
-            "priority": 20
+            "key": "system.damageThresholds.major",
+            "type": "add",
+            "value": "@system.proficiency",
+            "priority": null,
+            "phase": "initial"
           }
         ],
         "duration": {
-          "description": "",
-          "type": ""
+          "type": "shortRest",
+          "description": ""
         },
         "rangeDependence": null,
         "stacking": null,

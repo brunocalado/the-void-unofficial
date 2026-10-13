@@ -7,6 +7,67 @@
     "description": "<p>Make a Spellcast Roll against an adversary within Close range. On a success, spend a Hope to do any of the following in the order you choose: </p><p>• You move the target up to Close range from their current position. To move the target into dangerous terrain, you must spend another Hope. </p><p>• The target makes a standard attack against another target of your choice within the attack's range.</p>",
     "resource": null,
     "actions": {
+      "LIeRsR4s1dJQCSua": {
+        "type": "attack",
+        "_id": "LIeRsR4s1dJQCSua",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hope",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": true
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "spellcast",
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Spellcast Roll",
+        "range": ""
+      },
       "INI8ea0JSboC8kJ9": {
         "type": "effect",
         "_id": "INI8ea0JSboC8kJ9",
@@ -41,7 +102,7 @@
           "type": "any",
           "amount": null
         },
-        "name": "Spend Hope",
+        "name": "Dangerous Terrain - Spend Hope",
         "range": ""
       }
     },

@@ -20,7 +20,16 @@
         "actionType": "action",
         "triggers": [],
         "areas": [],
-        "cost": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hope",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": true
+          }
+        ],
         "uses": {
           "value": null,
           "max": "",
@@ -28,9 +37,8 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {},
-          "includeBase": false,
-          "direct": false
+          "main": null,
+          "resources": {}
         },
         "target": {
           "type": "any",
@@ -60,43 +68,6 @@
         "name": "Spellcast Roll",
         "range": ""
       },
-      "5qf039yADxqrtp8v": {
-        "type": "effect",
-        "_id": "5qf039yADxqrtp8v",
-        "systemPath": "actions",
-        "baseAction": false,
-        "description": "",
-        "chatDisplay": true,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "actionType": "action",
-        "triggers": [],
-        "areas": [],
-        "cost": [
-          {
-            "itemId": null,
-            "key": "hope",
-            "value": 1,
-            "scalable": false,
-            "step": null,
-            "consumeOnSuccess": false
-          }
-        ],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "effects": [],
-        "target": {
-          "type": "any",
-          "amount": null
-        },
-        "name": "Spend Hope",
-        "range": ""
-      },
       "kguhH2sdlL62mn9o": {
         "type": "damage",
         "_id": "kguhH2sdlL62mn9o",
@@ -118,38 +89,38 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {
-            "hitPoints": {
-              "applyTo": "hitPoints",
-              "resultBased": false,
-              "value": {
-                "multiplier": "flat",
-                "flatMultiplier": 1,
-                "dice": "d6",
-                "bonus": null,
-                "custom": {
-                  "enabled": true,
-                  "formula": "1"
-                }
-              },
-              "valueAlt": {
-                "multiplier": "flat",
-                "flatMultiplier": 1,
-                "dice": "d6",
-                "bonus": null,
-                "custom": {
-                  "enabled": false,
-                  "formula": ""
-                }
-              },
-              "base": false,
-              "type": [
-                "physical"
-              ]
-            }
+          "main": {
+            "applyTo": "hitPoints",
+            "resultBased": false,
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": 1,
+              "dice": "d6",
+              "bonus": null,
+              "custom": {
+                "enabled": true,
+                "formula": "1"
+              }
+            },
+            "valueAlt": {
+              "multiplier": "flat",
+              "flatMultiplier": 1,
+              "dice": "d6",
+              "bonus": null,
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              }
+            },
+            "base": false,
+            "type": [
+              "physical"
+            ],
+            "includeBase": false,
+            "direct": true,
+            "groupAttack": null
           },
-          "includeBase": false,
-          "direct": true
+          "resources": {}
         },
         "target": {
           "type": "any",

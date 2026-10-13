@@ -26,7 +26,8 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {
+          "main": null,
+          "resources": {
             "stress": {
               "applyTo": "stress",
               "resultBased": false,
@@ -53,9 +54,7 @@
               "base": false,
               "type": []
             }
-          },
-          "includeBase": false,
-          "direct": false
+          }
         },
         "target": {
           "type": "any",

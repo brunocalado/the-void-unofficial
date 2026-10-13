@@ -20,17 +20,25 @@
         "actionType": "action",
         "triggers": [],
         "areas": [],
-        "cost": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hitPoints",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": true
+          }
+        ],
         "uses": {
           "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
+          "max": "1",
+          "recovery": "shortRest",
+          "consumeOnSuccess": true
         },
         "damage": {
-          "parts": {},
-          "includeBase": false,
-          "direct": false
+          "main": null,
+          "resources": {}
         },
         "target": {
           "type": "any",
@@ -58,43 +66,6 @@
           "damageMod": "none"
         },
         "name": "",
-        "range": ""
-      },
-      "IKjN4qjj4hmWAqda": {
-        "type": "effect",
-        "_id": "IKjN4qjj4hmWAqda",
-        "systemPath": "actions",
-        "baseAction": false,
-        "description": "",
-        "chatDisplay": true,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "actionType": "action",
-        "triggers": [],
-        "areas": [],
-        "cost": [
-          {
-            "scalable": false,
-            "key": "hitPoints",
-            "value": 1,
-            "itemId": null,
-            "step": null,
-            "consumeOnSuccess": false
-          }
-        ],
-        "uses": {
-          "value": 0,
-          "max": "1",
-          "recovery": "shortRest",
-          "consumeOnSuccess": false
-        },
-        "effects": [],
-        "target": {
-          "type": "any",
-          "amount": null
-        },
-        "name": "Mark Hit Point",
         "range": ""
       },
       "KfBemWsSYjcZN51G": {
@@ -155,38 +126,38 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {
-            "hitPoints": {
-              "applyTo": "hitPoints",
-              "resultBased": false,
-              "value": {
-                "multiplier": "scale",
-                "flatMultiplier": 1,
-                "dice": "d6",
-                "bonus": null,
-                "custom": {
-                  "enabled": true,
-                  "formula": "1"
-                }
-              },
-              "valueAlt": {
-                "multiplier": "flat",
-                "flatMultiplier": 1,
-                "dice": "d6",
-                "bonus": null,
-                "custom": {
-                  "enabled": false,
-                  "formula": ""
-                }
-              },
-              "base": false,
-              "type": [
-                "physical"
-              ]
-            }
+          "main": {
+            "applyTo": "hitPoints",
+            "resultBased": false,
+            "value": {
+              "multiplier": "scale",
+              "flatMultiplier": 1,
+              "dice": "d6",
+              "bonus": null,
+              "custom": {
+                "enabled": true,
+                "formula": "1"
+              }
+            },
+            "valueAlt": {
+              "multiplier": "flat",
+              "flatMultiplier": 1,
+              "dice": "d6",
+              "bonus": null,
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              }
+            },
+            "base": false,
+            "type": [
+              "physical"
+            ],
+            "includeBase": false,
+            "direct": false,
+            "groupAttack": null
           },
-          "includeBase": false,
-          "direct": false
+          "resources": {}
         },
         "target": {
           "type": "any",

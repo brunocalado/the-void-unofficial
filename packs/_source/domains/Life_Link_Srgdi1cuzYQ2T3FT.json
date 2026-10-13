@@ -28,9 +28,8 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {},
-          "includeBase": false,
-          "direct": false
+          "main": null,
+          "resources": {}
         },
         "target": {
           "type": "any",

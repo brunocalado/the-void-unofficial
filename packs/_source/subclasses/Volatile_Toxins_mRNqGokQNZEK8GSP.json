@@ -37,7 +37,7 @@
           }
         ],
         "target": {
-          "type": "any",
+          "type": "self",
           "amount": null
         },
         "name": "Mark HP",
@@ -72,8 +72,8 @@
           }
         ],
         "duration": {
-          "description": "",
-          "type": ""
+          "type": "shortRest",
+          "description": ""
         },
         "rangeDependence": null,
         "stacking": null,

@@ -6,7 +6,42 @@
   "system": {
     "description": "<p>Your wounds seal into armored scabs. When you mark 2 or more Hit Points from an attack, clear an Armor Slot.</p>",
     "resource": null,
-    "actions": {},
+    "actions": {
+      "7ogmxn9XSSvxSHD5": {
+        "type": "effect",
+        "_id": "7ogmxn9XSSvxSHD5",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [
+          {
+            "trigger": "postDamageReduction",
+            "triggeringActorType": "self",
+            "command": "if (this.item.system.inVault) return;\nconst marked = damageUpdates.find(u => u.key === 'hitPoints')?.value ?? 0;\nif (marked < 2) return;\nui.notifications.info(`${this.item.name}: ${this.actor.name} clears an Armor Slot.`);\nreturn { updates: [{ originActor: this.actor, updates: [{ key: 'armor', value: -1, total: 1, enabled: true }] }] };"
+          }
+        ],
+        "areas": [],
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "name": "Scabrous Adamance",
+        "range": ""
+      }
+    },
     "domain": "blood",
     "level": 10,
     "recallCost": 1,

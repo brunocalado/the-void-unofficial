@@ -20,7 +20,16 @@
         "actionType": "action",
         "triggers": [],
         "areas": [],
-        "cost": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": true
+          }
+        ],
         "uses": {
           "value": null,
           "max": "",
@@ -28,38 +37,38 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {
-            "hitPoints": {
-              "applyTo": "hitPoints",
-              "resultBased": false,
-              "value": {
-                "multiplier": "prof",
-                "flatMultiplier": 1,
-                "dice": "d10",
-                "bonus": null,
-                "custom": {
-                  "enabled": false,
-                  "formula": ""
-                }
-              },
-              "valueAlt": {
-                "multiplier": "flat",
-                "flatMultiplier": 1,
-                "dice": "d6",
-                "bonus": null,
-                "custom": {
-                  "enabled": false,
-                  "formula": ""
-                }
-              },
-              "base": false,
-              "type": [
-                "magical"
-              ]
-            }
+          "main": {
+            "applyTo": "hitPoints",
+            "resultBased": false,
+            "value": {
+              "multiplier": "prof",
+              "flatMultiplier": 1,
+              "dice": "d10",
+              "bonus": null,
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              }
+            },
+            "valueAlt": {
+              "multiplier": "flat",
+              "flatMultiplier": 1,
+              "dice": "d6",
+              "bonus": null,
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              }
+            },
+            "base": false,
+            "type": [
+              "magical"
+            ],
+            "includeBase": false,
+            "direct": false,
+            "groupAttack": null
           },
-          "includeBase": false,
-          "direct": false
+          "resources": {}
         },
         "target": {
           "type": "any",
@@ -89,43 +98,6 @@
         "name": "Harpoon",
         "range": ""
       },
-      "2H7ZhSAxE1BXBw2m": {
-        "type": "effect",
-        "_id": "2H7ZhSAxE1BXBw2m",
-        "systemPath": "actions",
-        "baseAction": false,
-        "description": "",
-        "chatDisplay": true,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "actionType": "action",
-        "triggers": [],
-        "areas": [],
-        "cost": [
-          {
-            "scalable": false,
-            "key": "stress",
-            "value": 1,
-            "itemId": null,
-            "step": null,
-            "consumeOnSuccess": false
-          }
-        ],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "effects": [],
-        "target": {
-          "type": "any",
-          "amount": null
-        },
-        "name": "Mark Stress",
-        "range": ""
-      },
       "OPsx10bM8PGM8RsP": {
         "type": "attack",
         "_id": "OPsx10bM8PGM8RsP",
@@ -147,9 +119,8 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {},
-          "includeBase": false,
-          "direct": false
+          "main": null,
+          "resources": {}
         },
         "target": {
           "type": "any",

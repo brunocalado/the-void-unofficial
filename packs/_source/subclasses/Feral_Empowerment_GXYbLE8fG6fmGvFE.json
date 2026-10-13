@@ -6,45 +6,7 @@
   "system": {
     "description": "<p>The bonus die from your Hybrid Form increases to 1d6.</p>",
     "resource": null,
-    "actions": {
-      "QCZLznulrleEbdFd": {
-        "type": "effect",
-        "_id": "QCZLznulrleEbdFd",
-        "systemPath": "actions",
-        "baseAction": false,
-        "description": "",
-        "chatDisplay": true,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "actionType": "action",
-        "triggers": [],
-        "areas": [],
-        "cost": [
-          {
-            "scalable": false,
-            "key": "stress",
-            "value": 1,
-            "itemId": null,
-            "step": null,
-            "consumeOnSuccess": false
-          }
-        ],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "effects": [],
-        "target": {
-          "type": "any",
-          "amount": null
-        },
-        "name": "Mark a Stress",
-        "range": ""
-      }
-    },
+    "actions": {},
     "originItemType": null,
     "multiclassOrigin": false,
     "attribution": {
@@ -62,23 +24,16 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.damage.physical.dice",
+            "key": "system.bonuses.damage.dice",
             "type": "add",
-            "value": "+1d6",
+            "value": "1d6",
             "priority": null,
             "phase": "initial"
           },
           {
-            "key": "system.bonuses.damage.magical.dice",
+            "key": "system.bonuses.roll.dice",
             "type": "add",
-            "value": "+1d6",
-            "priority": null,
-            "phase": "initial"
-          },
-          {
-            "key": "system.bonuses.roll.action.dice",
-            "type": "add",
-            "value": "+1d6",
+            "value": "1d6",
             "priority": null,
             "phase": "initial"
           }
@@ -89,7 +44,16 @@
         },
         "rangeDependence": null,
         "stacking": null,
-        "targetDispositions": []
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "action"
+            ],
+            "traits": []
+          }
+        ]
       },
       "disabled": true,
       "start": {

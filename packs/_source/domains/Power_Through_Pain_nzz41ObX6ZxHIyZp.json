@@ -8,8 +8,8 @@
     "resource": {
       "type": "simple",
       "value": 0,
-      "max": "2",
-      "recovery": null,
+      "max": "@cast",
+      "recovery": "longRest",
       "progression": "increasing",
       "dieFaces": "d4",
       "icon": ""
@@ -26,15 +26,21 @@
           "type": "itemCollection"
         },
         "actionType": "action",
-        "triggers": [],
+        "triggers": [
+          {
+            "trigger": "postDamageReduction",
+            "triggeringActorType": "self",
+            "command": "if (this.item.system.inVault) return;\nconst marked = damageUpdates.find(u => u.key === 'hitPoints')?.value ?? 0;\nif (marked <= 0) return;\nconst { value, max } = this.item.system.resource;\nconst cap = Roll.safeEval(Roll.replaceFormulaData(String(max), this.item.getRollData()));\nconst added = Math.min(marked, cap - value);\nif (added <= 0) return;\nreturn { updates: [{ originActor: this.actor, updates: [{ key: 'resource', itemId: this.item.id, target: this.item, value: added }] }] };"
+          }
+        ],
         "areas": [],
         "cost": [
           {
-            "scalable": false,
+            "scalable": true,
             "key": "resource",
             "value": 1,
-            "itemId": "nzz41ObX6ZxHIyZp",
-            "step": null,
+            "itemId": null,
+            "step": 1,
             "consumeOnSuccess": false
           }
         ],
@@ -45,38 +51,38 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {
-            "hitPoints": {
-              "applyTo": "hitPoints",
-              "resultBased": false,
-              "value": {
-                "multiplier": "flat",
-                "flatMultiplier": 1,
-                "dice": "d6",
-                "bonus": null,
-                "custom": {
-                  "enabled": false,
-                  "formula": ""
-                }
-              },
-              "valueAlt": {
-                "multiplier": "flat",
-                "flatMultiplier": 1,
-                "dice": "d6",
-                "bonus": null,
-                "custom": {
-                  "enabled": false,
-                  "formula": ""
-                }
-              },
-              "base": false,
-              "type": [
-                "magical"
-              ]
-            }
+          "main": {
+            "applyTo": "hitPoints",
+            "resultBased": false,
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": 1,
+              "dice": "d6",
+              "bonus": null,
+              "custom": {
+                "enabled": true,
+                "formula": "@scaled6"
+              }
+            },
+            "valueAlt": {
+              "multiplier": "flat",
+              "flatMultiplier": 1,
+              "dice": "d6",
+              "bonus": null,
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              }
+            },
+            "base": false,
+            "type": [
+              "magical"
+            ],
+            "includeBase": false,
+            "direct": false,
+            "groupAttack": null
           },
-          "includeBase": false,
-          "direct": false
+          "resources": {}
         },
         "target": {
           "type": "any",

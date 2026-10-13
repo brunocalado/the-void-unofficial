@@ -18,23 +18,16 @@
   },
   "effects": [
     {
-      "name": "Feral Hide",
+      "name": "Horror Honed",
       "type": "base",
       "system": {
         "rangeDependence": null,
         "changes": [
           {
-            "key": "system.damageThresholds.severe",
-            "value": "@system.proficiency",
+            "key": "system.rules.conditionImmunities.vulnerable",
+            "type": "override",
+            "value": 1,
             "priority": null,
-            "type": "add",
-            "phase": "initial"
-          },
-          {
-            "key": "system.damageThresholds.major",
-            "value": "@system.proficiency",
-            "priority": null,
-            "type": "add",
             "phase": "initial"
           }
         ],
@@ -42,11 +35,19 @@
           "description": ""
         },
         "stacking": null,
-        "targetDispositions": []
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "dataCompare",
+            "key": "system.resources.stress.value",
+            "comparator": "less",
+            "value": "@system.resources.stress.max"
+          }
+        ]
       },
       "_id": "rOdpVbqwuw4oMrXY",
       "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
-      "disabled": true,
+      "disabled": false,
       "duration": {
         "value": null,
         "units": "seconds",

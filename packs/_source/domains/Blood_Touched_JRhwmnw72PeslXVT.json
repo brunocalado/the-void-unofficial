@@ -18,7 +18,13 @@
           "type": "itemCollection"
         },
         "actionType": "action",
-        "triggers": [],
+        "triggers": [
+          {
+            "trigger": "postDamageReduction",
+            "triggeringActorType": "self",
+            "command": "if (this.item.system.inVault) return;\nconst bloodCards = this.actor.items.filter(i => i.type === 'domainCard' && i.system.domain === 'blood' && !i.system.inVault);\nif (bloodCards.length < 4) return;\nconst marked = damageUpdates.find(u => u.key === 'hitPoints')?.value ?? 0;\nif (marked < 2) return;\nui.notifications.info(`${this.item.name}: ${this.actor.name} gains a Hope.`);\nreturn { updates: [{ originActor: this.actor, updates: [{ key: 'hope', value: 1, total: -1, enabled: true }] }] };"
+          }
+        ],
         "areas": [],
         "cost": [
           {
@@ -60,7 +66,69 @@
     }
   },
   "_id": "JRhwmnw72PeslXVT",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Blood-Touched",
+      "type": "base",
+      "system": {
+        "rangeDependence": null,
+        "changes": [
+          {
+            "key": "system.bonuses.roll.bonus",
+            "type": "add",
+            "value": "@system.resources.hitPoints.value",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "spellcast"
+            ],
+            "traits": []
+          }
+        ]
+      },
+      "_id": "PNm2dWzfVk3JL6rp",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1783859790775,
+        "modifiedTime": 1783859790775,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!JRhwmnw72PeslXVT.PNm2dWzfVk3JL6rp"
+    }
+  ],
   "sort": 0,
   "ownership": {
     "default": 0,

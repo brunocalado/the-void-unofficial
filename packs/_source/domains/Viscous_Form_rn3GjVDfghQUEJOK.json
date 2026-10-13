@@ -8,7 +8,7 @@
     "resource": {
       "type": "simple",
       "value": 0,
-      "max": "2",
+      "max": "@cast",
       "recovery": null,
       "progression": "increasing",
       "dieFaces": "d4",
@@ -44,9 +44,14 @@
           "recovery": null,
           "consumeOnSuccess": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "YY2ecduRH7xEYwMx",
+            "onSave": false
+          }
+        ],
         "target": {
-          "type": "any",
+          "type": "self",
           "amount": null
         },
         "name": "Mark Stress",
@@ -105,7 +110,69 @@
     }
   },
   "_id": "rn3GjVDfghQUEJOK",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Viscous Form",
+      "disabled": false,
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "description": "",
+      "transfer": false,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.resistance.physical.resistance",
+            "type": "override",
+            "value": 1,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "type": "temporary",
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "_id": "YY2ecduRH7xEYwMx",
+      "type": "base",
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1783859040807,
+        "modifiedTime": 1783859655670,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!rn3GjVDfghQUEJOK.YY2ecduRH7xEYwMx"
+    }
+  ],
   "sort": 0,
   "ownership": {
     "default": 0,

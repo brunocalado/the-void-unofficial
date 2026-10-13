@@ -66,7 +66,7 @@
           }
         ],
         "target": {
-          "type": "any",
+          "type": "self",
           "amount": null
         },
         "name": "Durable",
@@ -83,64 +83,8 @@
   },
   "effects": [
     {
-      "name": "Mutagens - Durable",
-      "type": "base",
-      "system": {
-        "rangeDependence": {
-          "enabled": false,
-          "type": "withinRange",
-          "target": "hostile",
-          "range": "melee"
-        },
-        "changes": [
-          {
-            "type": "armor",
-            "value": {
-              "current": 0,
-              "max": "+2",
-              "damageThresholds": null,
-              "interaction": "none"
-            },
-            "phase": "initial",
-            "priority": 0
-          }
-        ]
-      },
-      "_id": "06AAWZJTxlspR8pP",
-      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
-      "disabled": true,
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "origin": null,
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null,
-        "coreVersion": "14.363",
-        "systemId": "daggerheart",
-        "systemVersion": "2.2.7",
-        "createdTime": 1761940728790,
-        "modifiedTime": 1780175903726,
-        "lastModifiedBy": "YUtlcC1DVzkirPaJ"
-      },
-      "start": null,
-      "showIcon": 1,
-      "folder": null,
-      "_key": "!items.effects!h0PlfOo87vjMIR2n.06AAWZJTxlspR8pP"
-    },
-    {
       "name": "Durable",
-      "disabled": true,
+      "disabled": false,
       "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
       "description": "",
       "transfer": false,
@@ -151,8 +95,8 @@
             "type": "armor",
             "phase": "initial",
             "value": {
-              "current": 2,
-              "max": "0",
+              "current": 0,
+              "max": "2",
               "interaction": "none",
               "damageThresholds": null
             },
@@ -160,8 +104,8 @@
           }
         ],
         "duration": {
-          "description": "",
-          "type": ""
+          "type": "shortRest",
+          "description": ""
         },
         "rangeDependence": null,
         "stacking": null,

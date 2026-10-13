@@ -8,7 +8,7 @@
     "resource": {
       "type": "simple",
       "value": 0,
-      "max": "2",
+      "max": "@cast",
       "recovery": null,
       "progression": "increasing",
       "dieFaces": "d4",
@@ -45,7 +45,8 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {
+          "main": null,
+          "resources": {
             "hitPoints": {
               "applyTo": "hitPoints",
               "resultBased": false,
@@ -74,9 +75,7 @@
                 "physical"
               ]
             }
-          },
-          "includeBase": false,
-          "direct": false
+          }
         },
         "target": {
           "type": "any",

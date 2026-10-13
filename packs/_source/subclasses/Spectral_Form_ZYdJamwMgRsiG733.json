@@ -32,8 +32,8 @@
         ],
         "uses": {
           "value": null,
-          "max": "",
-          "recovery": null,
+          "max": "1",
+          "recovery": "longRest",
           "consumeOnSuccess": false
         },
         "effects": [
@@ -43,7 +43,7 @@
           }
         ],
         "target": {
-          "type": "any",
+          "type": "self",
           "amount": null
         },
         "name": "Mark a Stress",
@@ -77,8 +77,8 @@
           }
         ],
         "duration": {
-          "description": "",
-          "type": ""
+          "type": "temporary",
+          "description": ""
         },
         "rangeDependence": null,
         "stacking": null,

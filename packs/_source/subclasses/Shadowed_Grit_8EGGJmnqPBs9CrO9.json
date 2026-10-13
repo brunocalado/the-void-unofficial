@@ -18,7 +18,13 @@
           "type": "itemCollection"
         },
         "actionType": "action",
-        "triggers": [],
+        "triggers": [
+          {
+            "trigger": "dualityRoll",
+            "triggeringActorType": "self",
+            "command": "if (!roll.withFear) return;\nconst success = roll.options?.roll?.success;\nif (success === false) return;\nconst { hope, stress } = actor.system.resources;\nif (hope.value < 1 || stress.value < 1) return;\nconst question = success === undefined ? 'If the roll succeeded, spend a Hope to clear a Stress?' : 'Spend a Hope to clear a Stress?';\nconst ok = await foundry.applications.api.DialogV2.confirm({\n  window: { title: this.item.name },\n  content: `<p>${question}</p>`\n});\nif (!ok) return;\nreturn { updates: [{ key: 'hope', value: -1, total: 1, enabled: true }, { key: 'stress', value: -1, total: 1, enabled: true }] };"
+          }
+        ],
         "areas": [],
         "cost": [
           {
@@ -37,7 +43,8 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {
+          "main": null,
+          "resources": {
             "stress": {
               "applyTo": "stress",
               "resultBased": false,
@@ -64,9 +71,7 @@
               "base": false,
               "type": []
             }
-          },
-          "includeBase": false,
-          "direct": false
+          }
         },
         "target": {
           "type": "any",

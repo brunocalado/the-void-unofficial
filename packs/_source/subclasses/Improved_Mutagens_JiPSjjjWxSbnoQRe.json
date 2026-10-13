@@ -71,7 +71,7 @@
           }
         ],
         "target": {
-          "type": "any",
+          "type": "self",
           "amount": null
         },
         "name": "Rapidity",
@@ -104,7 +104,7 @@
           }
         ],
         "target": {
-          "type": "any",
+          "type": "self",
           "amount": null
         },
         "name": "Ironskin",
@@ -120,108 +120,6 @@
     }
   },
   "effects": [
-    {
-      "name": "Improved Mutagens - Rapidity",
-      "type": "base",
-      "system": {
-        "rangeDependence": {
-          "enabled": false,
-          "type": "withinRange",
-          "target": "hostile",
-          "range": "melee"
-        },
-        "changes": [
-          {
-            "key": "system.evasion",
-            "value": "+1",
-            "priority": null,
-            "type": "add"
-          }
-        ]
-      },
-      "_id": "kLbVYo5ogREgCmTS",
-      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
-      "disabled": true,
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "origin": null,
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null,
-        "coreVersion": "14.363",
-        "systemId": "daggerheart",
-        "systemVersion": "1.1.2",
-        "createdTime": 1761941286305,
-        "modifiedTime": 1761941318839,
-        "lastModifiedBy": "YUtlcC1DVzkirPaJ"
-      },
-      "start": null,
-      "showIcon": 1,
-      "folder": null,
-      "_key": "!items.effects!JiPSjjjWxSbnoQRe.kLbVYo5ogREgCmTS"
-    },
-    {
-      "name": "Improved Mutagens - Ironskin",
-      "type": "base",
-      "system": {
-        "rangeDependence": {
-          "enabled": false,
-          "type": "withinRange",
-          "target": "hostile",
-          "range": "melee"
-        },
-        "changes": [
-          {
-            "key": "system.damageThresholds.severe",
-            "value": "@system.proficiency",
-            "priority": null,
-            "type": "add"
-          }
-        ]
-      },
-      "_id": "9XErPc7AYx93ozbA",
-      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
-      "disabled": true,
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "origin": null,
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null,
-        "coreVersion": "14.363",
-        "systemId": "daggerheart",
-        "systemVersion": "1.1.2",
-        "createdTime": 1761941841220,
-        "modifiedTime": 1761942197929,
-        "lastModifiedBy": "YUtlcC1DVzkirPaJ"
-      },
-      "start": null,
-      "showIcon": 1,
-      "folder": null,
-      "_key": "!items.effects!JiPSjjjWxSbnoQRe.9XErPc7AYx93ozbA"
-    },
     {
       "name": "Rapidity",
       "disabled": false,
@@ -240,8 +138,8 @@
           }
         ],
         "duration": {
-          "description": "",
-          "type": ""
+          "type": "shortRest",
+          "description": ""
         },
         "rangeDependence": null,
         "stacking": null,
@@ -292,23 +190,16 @@
       "system": {
         "changes": [
           {
-            "type": "armor",
-            "phase": "initial",
-            "value": {
-              "current": 0,
-              "max": "0",
-              "interaction": "none",
-              "damageThresholds": {
-                "major": "1",
-                "severe": "1"
-              }
-            },
-            "priority": 20
+            "key": "system.damageThresholds.severe",
+            "type": "add",
+            "value": "@system.proficiency",
+            "priority": null,
+            "phase": "initial"
           }
         ],
         "duration": {
-          "description": "",
-          "type": ""
+          "type": "shortRest",
+          "description": ""
         },
         "rangeDependence": null,
         "stacking": null,

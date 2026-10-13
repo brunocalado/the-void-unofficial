@@ -20,7 +20,16 @@
         "actionType": "action",
         "triggers": [],
         "areas": [],
-        "cost": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hitPoints",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": true
+          }
+        ],
         "uses": {
           "value": null,
           "max": "",
@@ -28,9 +37,38 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {},
-          "includeBase": false,
-          "direct": false
+          "main": {
+            "applyTo": "hitPoints",
+            "resultBased": false,
+            "base": false,
+            "type": [
+              "magical"
+            ],
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": 1,
+              "dice": "d6",
+              "bonus": null,
+              "custom": {
+                "enabled": true,
+                "formula": "1 + min(1, floor(@system.resources.hitPoints.value / 3))"
+              }
+            },
+            "valueAlt": {
+              "multiplier": "flat",
+              "flatMultiplier": 1,
+              "dice": "d6",
+              "bonus": null,
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              }
+            },
+            "includeBase": false,
+            "direct": true,
+            "groupAttack": null
+          },
+          "resources": {}
         },
         "target": {
           "type": "any",

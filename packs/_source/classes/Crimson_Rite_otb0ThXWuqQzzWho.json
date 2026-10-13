@@ -37,74 +37,17 @@
           "recovery": null,
           "consumeOnSuccess": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "m8FpjPisLRkUpcaD",
+            "onSave": false
+          }
+        ],
         "target": {
-          "type": "any",
+          "type": "self",
           "amount": null
         },
         "name": "Mark HP",
-        "range": ""
-      },
-      "xxxRBfNLzoPWp5sO": {
-        "type": "damage",
-        "_id": "xxxRBfNLzoPWp5sO",
-        "systemPath": "actions",
-        "baseAction": false,
-        "description": "",
-        "chatDisplay": true,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "actionType": "action",
-        "triggers": [],
-        "areas": [],
-        "cost": [],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "damage": {
-          "parts": {
-            "hitPoints": {
-              "applyTo": "hitPoints",
-              "resultBased": false,
-              "value": {
-                "multiplier": "tier",
-                "flatMultiplier": 1,
-                "dice": "d4",
-                "bonus": null,
-                "custom": {
-                  "enabled": false,
-                  "formula": ""
-                }
-              },
-              "valueAlt": {
-                "multiplier": "flat",
-                "flatMultiplier": 1,
-                "dice": "d6",
-                "bonus": null,
-                "custom": {
-                  "enabled": false,
-                  "formula": ""
-                }
-              },
-              "base": false,
-              "type": [
-                "magical"
-              ]
-            }
-          },
-          "includeBase": false,
-          "direct": false
-        },
-        "target": {
-          "type": "any",
-          "amount": null
-        },
-        "effects": [],
-        "name": "Damage",
         "range": ""
       }
     },
@@ -118,7 +61,7 @@
   },
   "effects": [
     {
-      "name": "Crimson Rite: Tier 1",
+      "name": "Crimson Rite",
       "type": "base",
       "system": {
         "rangeDependence": {
@@ -129,16 +72,26 @@
         },
         "changes": [
           {
-            "key": "system.bonuses.damage.magical.dice",
+            "key": "system.bonuses.damage.dice",
             "type": "add",
-            "value": "+1d4",
+            "value": "(@tier)d4",
             "priority": null,
             "phase": "initial"
           }
         ],
         "duration": {
-          "type": ""
-        }
+          "type": "shortRest",
+          "description": ""
+        },
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "attack"
+            ],
+            "traits": []
+          }
+        ]
       },
       "_id": "m8FpjPisLRkUpcaD",
       "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
@@ -152,7 +105,7 @@
       "description": "",
       "origin": null,
       "tint": "#ffffff",
-      "transfer": true,
+      "transfer": false,
       "statuses": [],
       "sort": 0,
       "flags": {},
@@ -178,190 +131,6 @@
       "showIcon": 1,
       "folder": null,
       "_key": "!items.effects!otb0ThXWuqQzzWho.m8FpjPisLRkUpcaD"
-    },
-    {
-      "name": "Crimson Rite: Tier 2",
-      "type": "base",
-      "system": {
-        "rangeDependence": {
-          "enabled": false,
-          "type": "withinRange",
-          "target": "hostile",
-          "range": "melee"
-        },
-        "changes": [
-          {
-            "key": "system.bonuses.damage.magical.dice",
-            "type": "add",
-            "value": "+2d4",
-            "priority": null,
-            "phase": "initial"
-          }
-        ],
-        "duration": {
-          "type": ""
-        }
-      },
-      "_id": "7DRdwl3LsnIGzWPI",
-      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
-      "disabled": true,
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "origin": null,
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null,
-        "coreVersion": "14.364",
-        "systemId": "daggerheart",
-        "systemVersion": "2.5.2",
-        "createdTime": 1761935007870,
-        "modifiedTime": 1783948945708,
-        "lastModifiedBy": "GDXePEMsAu5yRTkz"
-      },
-      "start": {
-        "time": 0,
-        "combat": null,
-        "combatant": null,
-        "initiative": null,
-        "round": null,
-        "turn": null
-      },
-      "showIcon": 1,
-      "folder": null,
-      "_key": "!items.effects!otb0ThXWuqQzzWho.7DRdwl3LsnIGzWPI"
-    },
-    {
-      "name": "Crimson Rite: Tier 3",
-      "type": "base",
-      "system": {
-        "rangeDependence": {
-          "enabled": false,
-          "type": "withinRange",
-          "target": "hostile",
-          "range": "melee"
-        },
-        "changes": [
-          {
-            "key": "system.bonuses.damage.magical.dice",
-            "type": "add",
-            "value": "+3d4",
-            "priority": null,
-            "phase": "initial"
-          }
-        ],
-        "duration": {
-          "type": ""
-        }
-      },
-      "_id": "OA51Rp7Se2RdGh4O",
-      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
-      "disabled": true,
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "origin": null,
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null,
-        "coreVersion": "14.364",
-        "systemId": "daggerheart",
-        "systemVersion": "2.5.2",
-        "createdTime": 1761935070575,
-        "modifiedTime": 1783947785971,
-        "lastModifiedBy": "GDXePEMsAu5yRTkz"
-      },
-      "start": {
-        "time": 0,
-        "combat": null,
-        "combatant": null,
-        "initiative": null,
-        "round": null,
-        "turn": null
-      },
-      "showIcon": 1,
-      "folder": null,
-      "_key": "!items.effects!otb0ThXWuqQzzWho.OA51Rp7Se2RdGh4O"
-    },
-    {
-      "name": "Crimson Rite: Tier 4",
-      "type": "base",
-      "system": {
-        "changes": [
-          {
-            "key": "system.bonuses.damage.magical.dice",
-            "type": "add",
-            "value": "+4d4",
-            "priority": null,
-            "phase": "initial"
-          }
-        ],
-        "duration": {
-          "description": "",
-          "type": ""
-        },
-        "rangeDependence": null,
-        "stacking": null,
-        "targetDispositions": []
-      },
-      "_id": "BDfTDpnicVJWyrmR",
-      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
-      "disabled": true,
-      "start": {
-        "time": 0,
-        "combat": null,
-        "combatant": null,
-        "initiative": null,
-        "round": null,
-        "turn": null
-      },
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "origin": null,
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "showIcon": 1,
-      "folder": null,
-      "sort": 0,
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.364",
-        "systemId": "daggerheart",
-        "systemVersion": "2.5.2",
-        "createdTime": 1783947174471,
-        "modifiedTime": 1783947791387,
-        "lastModifiedBy": "GDXePEMsAu5yRTkz",
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
-      },
-      "_key": "!items.effects!otb0ThXWuqQzzWho.BDfTDpnicVJWyrmR"
     }
   ],
   "sort": 0,

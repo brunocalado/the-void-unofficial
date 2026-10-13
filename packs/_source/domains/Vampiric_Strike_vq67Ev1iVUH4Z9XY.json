@@ -37,7 +37,8 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": {
+          "main": null,
+          "resources": {
             "hitPoints": {
               "applyTo": "hitPoints",
               "resultBased": false,
@@ -66,9 +67,7 @@
                 "physical"
               ]
             }
-          },
-          "includeBase": false,
-          "direct": false
+          }
         },
         "target": {
           "type": "any",
