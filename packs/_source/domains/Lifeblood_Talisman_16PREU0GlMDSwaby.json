@@ -1,0 +1,75 @@
+{
+  "folder": "KF1mO3YpMc7WdoiF",
+  "name": "Lifeblood Talisman",
+  "type": "consumable",
+  "_id": "16PREU0GlMDSwaby",
+  "img": "icons/equipment/neck/necklace-jeweled-gold-red.webp",
+  "system": {
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "description": "<p>Mark a Hit Point to conjure a talisman infused with your life essence. When the bearer of the talisman would take Severe or greater damage, they can destroy the talisman and reduce the damage by two thresholds. The talisman otherwise disappears when you take a rest or cast this spell again.</p>",
+    "quantity": 1,
+    "actions": {
+      "NU5iA4eNWlY88xmK": {
+        "type": "effect",
+        "_id": "NU5iA4eNWlY88xmK",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "16PREU0GlMDSwaby",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Consume Lifeblood Talisman",
+        "range": ""
+      }
+    },
+    "consumeOnUse": true
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783812035113,
+    "modifiedTime": 1783982148393,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!16PREU0GlMDSwaby"
+}

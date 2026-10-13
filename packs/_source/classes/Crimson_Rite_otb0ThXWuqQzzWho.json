@@ -1,0 +1,385 @@
+{
+  "folder": "hBBKhzfTpvrZGqjJ",
+  "name": "Crimson Rite",
+  "type": "feature",
+  "_id": "otb0ThXWuqQzzWho",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "<p>Mark a Hit Point to enchant one of your active weapons with bloodthirsty power until the end of your next rest or you use this feature again. When you succeed on an attack with the enchanted weapon, it deals an extra 1d4 magic damage. </p><p>This extra damage increases to 2d4 at level 2, 3d4 at level 5, and 4d4 at level 8.</p>",
+    "resource": null,
+    "actions": {
+      "NHeGzVyBdwJV3D7a": {
+        "type": "effect",
+        "_id": "NHeGzVyBdwJV3D7a",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hitPoints",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Mark HP",
+        "range": ""
+      },
+      "xxxRBfNLzoPWp5sO": {
+        "type": "damage",
+        "_id": "xxxRBfNLzoPWp5sO",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "parts": {
+            "hitPoints": {
+              "applyTo": "hitPoints",
+              "resultBased": false,
+              "value": {
+                "multiplier": "tier",
+                "flatMultiplier": 1,
+                "dice": "d4",
+                "bonus": null,
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                }
+              },
+              "valueAlt": {
+                "multiplier": "flat",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "bonus": null,
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                }
+              },
+              "base": false,
+              "type": [
+                "magical"
+              ]
+            }
+          },
+          "includeBase": false,
+          "direct": false
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "name": "Damage",
+        "range": ""
+      }
+    },
+    "originItemType": null,
+    "multiclassOrigin": false,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Crimson Rite: Tier 1",
+      "type": "base",
+      "system": {
+        "rangeDependence": {
+          "enabled": false,
+          "type": "withinRange",
+          "target": "hostile",
+          "range": "melee"
+        },
+        "changes": [
+          {
+            "key": "system.bonuses.damage.magical.dice",
+            "type": "add",
+            "value": "+1d4",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "type": ""
+        }
+      },
+      "_id": "m8FpjPisLRkUpcaD",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1761934563598,
+        "modifiedTime": 1783948843389,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz"
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!otb0ThXWuqQzzWho.m8FpjPisLRkUpcaD"
+    },
+    {
+      "name": "Crimson Rite: Tier 2",
+      "type": "base",
+      "system": {
+        "rangeDependence": {
+          "enabled": false,
+          "type": "withinRange",
+          "target": "hostile",
+          "range": "melee"
+        },
+        "changes": [
+          {
+            "key": "system.bonuses.damage.magical.dice",
+            "type": "add",
+            "value": "+2d4",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "type": ""
+        }
+      },
+      "_id": "7DRdwl3LsnIGzWPI",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1761935007870,
+        "modifiedTime": 1783948945708,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz"
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!otb0ThXWuqQzzWho.7DRdwl3LsnIGzWPI"
+    },
+    {
+      "name": "Crimson Rite: Tier 3",
+      "type": "base",
+      "system": {
+        "rangeDependence": {
+          "enabled": false,
+          "type": "withinRange",
+          "target": "hostile",
+          "range": "melee"
+        },
+        "changes": [
+          {
+            "key": "system.bonuses.damage.magical.dice",
+            "type": "add",
+            "value": "+3d4",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "type": ""
+        }
+      },
+      "_id": "OA51Rp7Se2RdGh4O",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1761935070575,
+        "modifiedTime": 1783947785971,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz"
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!otb0ThXWuqQzzWho.OA51Rp7Se2RdGh4O"
+    },
+    {
+      "name": "Crimson Rite: Tier 4",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.damage.magical.dice",
+            "type": "add",
+            "value": "+4d4",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "_id": "BDfTDpnicVJWyrmR",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "disabled": true,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1783947174471,
+        "modifiedTime": 1783947791387,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!otb0ThXWuqQzzWho.BDfTDpnicVJWyrmR"
+    }
+  ],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1761934175374,
+    "modifiedTime": 1783857376756,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_key": "!items!otb0ThXWuqQzzWho"
+}

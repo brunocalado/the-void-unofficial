@@ -1,0 +1,372 @@
+{
+  "folder": "EqGupnJ3ngHt4QMQ",
+  "name": "Improved Mutagens",
+  "type": "feature",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "<p>When you choose a mutagen benefit, your options also include the following:</p><ul><li><p>**Nerves of Steel.** Whenever you must mark a Stress, you can spend 2 Hope instead.</p></li><li><p>**Rapidity.** Your Evasion increases by 1.</p></li><li><p>**Ironskin.** Your Severe damage threshold increases by a number equal to your Proficiency.</p></li></ul>",
+    "resource": null,
+    "actions": {
+      "UHOmTdeO7f66CnnV": {
+        "type": "effect",
+        "_id": "UHOmTdeO7f66CnnV",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hope",
+            "value": 2,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Nerves of Steel - Spend 2 Hope",
+        "range": ""
+      },
+      "dlCVG7awIciImrg7": {
+        "type": "effect",
+        "_id": "dlCVG7awIciImrg7",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "ml37FNUJhYUnPMIH",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Rapidity",
+        "range": ""
+      },
+      "sKpCi7p72iwlnC6K": {
+        "type": "effect",
+        "_id": "sKpCi7p72iwlnC6K",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "HPDWn4gt0rxG1zkD",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Ironskin",
+        "range": ""
+      }
+    },
+    "originItemType": null,
+    "multiclassOrigin": false,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Improved Mutagens - Rapidity",
+      "type": "base",
+      "system": {
+        "rangeDependence": {
+          "enabled": false,
+          "type": "withinRange",
+          "target": "hostile",
+          "range": "melee"
+        },
+        "changes": [
+          {
+            "key": "system.evasion",
+            "value": "+1",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "_id": "kLbVYo5ogREgCmTS",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.363",
+        "systemId": "daggerheart",
+        "systemVersion": "1.1.2",
+        "createdTime": 1761941286305,
+        "modifiedTime": 1761941318839,
+        "lastModifiedBy": "YUtlcC1DVzkirPaJ"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!JiPSjjjWxSbnoQRe.kLbVYo5ogREgCmTS"
+    },
+    {
+      "name": "Improved Mutagens - Ironskin",
+      "type": "base",
+      "system": {
+        "rangeDependence": {
+          "enabled": false,
+          "type": "withinRange",
+          "target": "hostile",
+          "range": "melee"
+        },
+        "changes": [
+          {
+            "key": "system.damageThresholds.severe",
+            "value": "@system.proficiency",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "_id": "9XErPc7AYx93ozbA",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.363",
+        "systemId": "daggerheart",
+        "systemVersion": "1.1.2",
+        "createdTime": 1761941841220,
+        "modifiedTime": 1761942197929,
+        "lastModifiedBy": "YUtlcC1DVzkirPaJ"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!JiPSjjjWxSbnoQRe.9XErPc7AYx93ozbA"
+    },
+    {
+      "name": "Rapidity",
+      "disabled": false,
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "description": "",
+      "transfer": false,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.evasion",
+            "type": "add",
+            "value": "+1",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "_id": "ml37FNUJhYUnPMIH",
+      "type": "base",
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1783860367621,
+        "modifiedTime": 1783860398407,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!JiPSjjjWxSbnoQRe.ml37FNUJhYUnPMIH"
+    },
+    {
+      "name": "Ironskin",
+      "disabled": false,
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "description": "<p>You must configure this one.</p>",
+      "transfer": false,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "type": "armor",
+            "phase": "initial",
+            "value": {
+              "current": 0,
+              "max": "0",
+              "interaction": "none",
+              "damageThresholds": {
+                "major": "1",
+                "severe": "1"
+              }
+            },
+            "priority": 20
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "_id": "HPDWn4gt0rxG1zkD",
+      "type": "base",
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1783860421069,
+        "modifiedTime": 1783860458648,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!JiPSjjjWxSbnoQRe.HPDWn4gt0rxG1zkD"
+    }
+  ],
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1761941189022,
+    "modifiedTime": 1783860421108,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_id": "JiPSjjjWxSbnoQRe",
+  "sort": 0,
+  "_key": "!items!JiPSjjjWxSbnoQRe"
+}

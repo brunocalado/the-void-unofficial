@@ -1,0 +1,241 @@
+{
+  "folder": "a4WtoS9eVEPuaynv",
+  "name": "Mastered Mutagens",
+  "type": "feature",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "<p>The trait bonus and penalty you get from your Mutagens feature changes to +2 and −2, respectively. When you choose a mutagen benefit, your options also include the following:</p><ul><li><p>**Aetherblood.** Within your line of sight, you can see creatures and objects that are invisible, and visual illusions appear transparent to you. If a creature or an object within your line of sight has been transformed by magic, you can see its true form.</p></li><li><p>**Fury.** When you make an attack roll, you can mark a Stress to gain a bonus to the roll equal to your Proficiency.</p></li><li><p>**Steelflesh.** Your Major damage threshold gains a bonus equal to your Proficiency.</p></li></ul>",
+    "resource": null,
+    "actions": {
+      "e7VsTp0OCPkAgRg0": {
+        "type": "effect",
+        "_id": "e7VsTp0OCPkAgRg0",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "keyIsID": false,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Fury - Mark Stress",
+        "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+        "range": ""
+      },
+      "kKWb3CKcSGL6OB39": {
+        "type": "effect",
+        "_id": "kKWb3CKcSGL6OB39",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "ZPWdtDiE70WT8xCZ",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Steelflesh",
+        "range": ""
+      }
+    },
+    "originItemType": null,
+    "multiclassOrigin": false,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Mastered Mutagens",
+      "type": "base",
+      "system": {
+        "rangeDependence": {
+          "enabled": false,
+          "type": "withinRange",
+          "target": "hostile",
+          "range": "melee"
+        },
+        "changes": [
+          {
+            "key": "system.traits.presence.value",
+            "type": "add",
+            "value": -2,
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.traits.agility.value",
+            "type": "add",
+            "value": "+2",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "type": ""
+        }
+      },
+      "_id": "gUXFfQ0tIClq6lde",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>You must set this</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1761942261255,
+        "modifiedTime": 1783860622068,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz"
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!ulURXMXGHT33vnD9.gUXFfQ0tIClq6lde"
+    },
+    {
+      "name": "Steelflesh",
+      "disabled": false,
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "description": "<p>You must set this.</p>",
+      "transfer": false,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "type": "armor",
+            "phase": "initial",
+            "value": {
+              "current": 0,
+              "max": "0",
+              "interaction": "none",
+              "damageThresholds": {
+                "major": "0",
+                "severe": "1"
+              }
+            },
+            "priority": 20
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "_id": "ZPWdtDiE70WT8xCZ",
+      "type": "base",
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1783860664478,
+        "modifiedTime": 1783860701911,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!ulURXMXGHT33vnD9.ZPWdtDiE70WT8xCZ"
+    }
+  ],
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1761942057844,
+    "modifiedTime": 1783860664522,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_id": "ulURXMXGHT33vnD9",
+  "sort": 0,
+  "_key": "!items!ulURXMXGHT33vnD9"
+}

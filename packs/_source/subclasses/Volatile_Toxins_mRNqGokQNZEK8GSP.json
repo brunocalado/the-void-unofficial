@@ -1,0 +1,137 @@
+{
+  "folder": "EqGupnJ3ngHt4QMQ",
+  "name": "Volatile Toxins",
+  "type": "feature",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "<p>You can choose two mutagen benefits instead of one. If you do, mark a Hit Point that can't be cleared until you finish your next rest.</p>",
+    "resource": null,
+    "actions": {
+      "S2P9d1idmgJnIQEO": {
+        "type": "effect",
+        "_id": "S2P9d1idmgJnIQEO",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hitPoints",
+            "value": 1,
+            "keyIsID": false,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "2zIXKJoATOfmXn18",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Mark HP",
+        "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+        "range": ""
+      }
+    },
+    "originItemType": null,
+    "multiclassOrigin": false,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Volatile Toxins",
+      "disabled": false,
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "description": "",
+      "transfer": false,
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.resources.hitPoints.max",
+            "type": "add",
+            "value": -1,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "_id": "2zIXKJoATOfmXn18",
+      "type": "base",
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1783860144669,
+        "modifiedTime": 1783860180526,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!mRNqGokQNZEK8GSP.2zIXKJoATOfmXn18"
+    }
+  ],
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1761941445717,
+    "modifiedTime": 1783860144710,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_id": "mRNqGokQNZEK8GSP",
+  "sort": 100000,
+  "_key": "!items!mRNqGokQNZEK8GSP"
+}

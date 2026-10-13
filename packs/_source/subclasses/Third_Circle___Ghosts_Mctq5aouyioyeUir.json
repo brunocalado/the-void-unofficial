@@ -1,0 +1,39 @@
+{
+  "name": "Third Circle - Ghosts",
+  "type": "feature",
+  "system": {
+    "featureForm": "passive",
+    "description": "You can summon Ghosts using your Third Circle.",
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "resource": null,
+    "actions": {},
+    "originItemType": null,
+    "multiclassOrigin": false
+  },
+  "img": "icons/magic/symbols/star-solid-gold.webp",
+  "folder": "oOu8f3pMHmPxNaHm",
+  "_id": "Mctq5aouyioyeUir",
+  "effects": [],
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783817610968,
+    "modifiedTime": 1783819577336,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "sort": 600000,
+  "_key": "!items!Mctq5aouyioyeUir"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Scabrous Adamance",
+  "type": "domainCard",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "folder": "SIPL6z9DWEyceKwT",
+  "system": {
+    "description": "<p>Your wounds seal into armored scabs. When you mark 2 or more Hit Points from an attack, clear an Armor Slot.</p>",
+    "resource": null,
+    "actions": {},
+    "domain": "blood",
+    "level": 10,
+    "recallCost": 1,
+    "type": "ability",
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "_id": "zW9GYOdDIIbMMihb",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783811695415,
+    "modifiedTime": 1783819577601,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!zW9GYOdDIIbMMihb"
+}

@@ -1,0 +1,82 @@
+{
+  "name": "Blood Puppet",
+  "type": "domainCard",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "folder": "B4voMeq30L2Pazmp",
+  "system": {
+    "description": "<p>Make a Spellcast Roll against an adversary within Close range. On a success, spend a Hope to do any of the following in the order you choose: </p><p>• You move the target up to Close range from their current position. To move the target into dangerous terrain, you must spend another Hope. </p><p>• The target makes a standard attack against another target of your choice within the attack's range.</p>",
+    "resource": null,
+    "actions": {
+      "INI8ea0JSboC8kJ9": {
+        "type": "effect",
+        "_id": "INI8ea0JSboC8kJ9",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "itemId": null,
+            "key": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Spend Hope",
+        "range": ""
+      }
+    },
+    "domain": "blood",
+    "level": 2,
+    "recallCost": 2,
+    "type": "spell",
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "_id": "g1g7X9PhWxjA78Eq",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783811695409,
+    "modifiedTime": 1783819577599,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!g1g7X9PhWxjA78Eq"
+}

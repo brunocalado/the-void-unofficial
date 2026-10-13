@@ -1,0 +1,82 @@
+{
+  "name": "Blood-Touched",
+  "type": "domainCard",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "folder": "mu69l9ljTmUJC1J3",
+  "system": {
+    "description": "<p>While 4 or more of the domain cards in your loadout are from the Blood domain, gain the following benefits: </p><ul><li><p>You gain a Hope when you take Major or greater damage. </p></li><li><p>When you make a Spellcast Roll, you can spend a Hope to gain a bonus equal to the number of Hit Points you have marked.</p></li></ul>",
+    "resource": null,
+    "actions": {
+      "IfEmeyVtk2BrMsWT": {
+        "type": "effect",
+        "_id": "IfEmeyVtk2BrMsWT",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "itemId": null,
+            "key": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Spend Hope",
+        "range": ""
+      }
+    },
+    "domain": "blood",
+    "level": 6,
+    "recallCost": 0,
+    "type": "ability",
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "_id": "JRhwmnw72PeslXVT",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783811695412,
+    "modifiedTime": 1783819577597,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!JRhwmnw72PeslXVT"
+}

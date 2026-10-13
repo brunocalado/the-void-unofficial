@@ -1,0 +1,124 @@
+{
+  "name": "Power Through Pain",
+  "type": "domainCard",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "folder": "qGzyJE6wdNhkoxjj",
+  "system": {
+    "description": "<p>When you mark a Hit Point, place a token on this card. On a successful attack, you can spend any number of tokens from this card to gain a [[/r 1d6]] damage bonus on the attack for each token spent. </p><p>This card can hold a maximum number of tokens equal to your Spellcast trait. Clear all tokens from this card when you take a long rest.</p>",
+    "resource": {
+      "type": "simple",
+      "value": 0,
+      "max": "2",
+      "recovery": null,
+      "progression": "increasing",
+      "dieFaces": "d4",
+      "icon": ""
+    },
+    "actions": {
+      "lM3138p3FH8d5aEB": {
+        "type": "damage",
+        "_id": "lM3138p3FH8d5aEB",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "resource",
+            "value": 1,
+            "itemId": "nzz41ObX6ZxHIyZp",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "parts": {
+            "hitPoints": {
+              "applyTo": "hitPoints",
+              "resultBased": false,
+              "value": {
+                "multiplier": "flat",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "bonus": null,
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                }
+              },
+              "valueAlt": {
+                "multiplier": "flat",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "bonus": null,
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                }
+              },
+              "base": false,
+              "type": [
+                "magical"
+              ]
+            }
+          },
+          "includeBase": false,
+          "direct": false
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "name": "Use Token",
+        "range": ""
+      }
+    },
+    "domain": "blood",
+    "level": 1,
+    "recallCost": 1,
+    "type": "ability",
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "_id": "nzz41ObX6ZxHIyZp",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783811695407,
+    "modifiedTime": 1783946387448,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!nzz41ObX6ZxHIyZp"
+}

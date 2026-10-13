@@ -1,0 +1,37 @@
+{
+  "folder": "rY8M3uLGRwuLhzk0",
+  "name": "50ft of Rope",
+  "type": "loot",
+  "img": "icons/sundries/survival/rope-coiled-tan.webp",
+  "system": {
+    "description": "",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Compendium.daggerheart.classes.Item.KF2oCpxX8s9jcvWT",
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1754915996024,
+    "modifiedTime": 1783819577155,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "ownership": {
+    "default": 0,
+    "LgnbNMLaxandgMQq": 3,
+    "B6txN98GXXemj0TE": 3
+  },
+  "_id": "hMST9iizQP1yz0MG",
+  "sort": 0,
+  "_key": "!items!hMST9iizQP1yz0MG"
+}

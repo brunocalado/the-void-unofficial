@@ -1,0 +1,22 @@
+{
+  "type": "Item",
+  "folder": "S4dTxJcuo1VW8o1E",
+  "name": "Blood Hunter",
+  "color": "#800000",
+  "sorting": "a",
+  "_id": "hBBKhzfTpvrZGqjJ",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.350",
+    "systemId": "daggerheart",
+    "systemVersion": "1.1.2",
+    "lastModifiedBy": "YUtlcC1DVzkirPaJ",
+    "modifiedTime": 1761942537118
+  },
+  "_key": "!folders!hBBKhzfTpvrZGqjJ"
+}

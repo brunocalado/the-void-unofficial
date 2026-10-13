@@ -1,0 +1,47 @@
+{
+  "name": "Hallowed Hope",
+  "type": "feature",
+  "system": {
+    "featureForm": "passive",
+    "description": "When you summon a Divine Manifestation, place three extra Hope dice on this card. When you make an action or a reaction roll, you can roll and expend one Hope die from this card, along with your normal Hope die, and use the Hope die with the highest result. When there are no dice left on this card, the Divine Manifestation disappears.",
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "resource": {
+      "type": "simple",
+      "value": 0,
+      "max": "3",
+      "recovery": null,
+      "progression": "increasing",
+      "dieFaces": "d4",
+      "icon": ""
+    },
+    "actions": {},
+    "originItemType": null,
+    "multiclassOrigin": false
+  },
+  "img": "icons/magic/symbols/star-solid-gold.webp",
+  "folder": "Jk2xNMbkSojGMf7f",
+  "_id": "OkXjJrC2PIIbUzko",
+  "effects": [],
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783817718177,
+    "modifiedTime": 1783819577336,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "sort": 0,
+  "_key": "!items!OkXjJrC2PIIbUzko"
+}

@@ -1,0 +1,68 @@
+{
+  "folder": "Qc0OcDD9kBQZqW9S",
+  "name": "Order of the Lycan",
+  "type": "subclass",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "",
+    "spellcastingTrait": "strength",
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.JIO4bvmWGH4tTXpQ"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.aFtWBHgUBxsCptI2"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.GXYbLE8fG6fmGvFE"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.H8iGhoEsLwbhmUjb"
+      },
+      {
+        "type": "foundation",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.XeSsopeDDreSRv5A"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.wzcb3ulBdZXilzTS"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "linkedClass": "Compendium.the-void-unofficial.classes.Item.9X2envWaXGSWx82V",
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {
+    "the-void-unofficial": {
+      "orderOfTheLycan": true
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1761940159445,
+    "modifiedTime": 1783948264803,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_id": "1PPk39iarFpWylOi",
+  "sort": 100000,
+  "_key": "!items!1PPk39iarFpWylOi"
+}

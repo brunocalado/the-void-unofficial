@@ -1,0 +1,151 @@
+{
+  "folder": "EqGupnJ3ngHt4QMQ",
+  "name": "Feral Empowerment",
+  "type": "feature",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "<p>The bonus die from your Hybrid Form increases to 1d6.</p>",
+    "resource": null,
+    "actions": {
+      "QCZLznulrleEbdFd": {
+        "type": "effect",
+        "_id": "QCZLznulrleEbdFd",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Mark a Stress",
+        "range": ""
+      }
+    },
+    "originItemType": null,
+    "multiclassOrigin": false,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "Bs30remPTCTrXfUM",
+      "name": "Hybrid Form - Feral",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.damage.physical.dice",
+            "type": "add",
+            "value": "+1d6",
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.bonuses.damage.magical.dice",
+            "type": "add",
+            "value": "+1d6",
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.bonuses.roll.action.dice",
+            "type": "add",
+            "value": "+1d6",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "disabled": true,
+      "start": {
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null,
+        "time": 0
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1783861078886,
+        "modifiedTime": 1783952270465,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!GXYbLE8fG6fmGvFE.Bs30remPTCTrXfUM"
+    }
+  ],
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1761941535029,
+    "modifiedTime": 1783947591091,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_id": "GXYbLE8fG6fmGvFE",
+  "sort": 25000,
+  "_key": "!items!GXYbLE8fG6fmGvFE"
+}

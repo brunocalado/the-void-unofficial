@@ -1,0 +1,28 @@
+{
+  "name": "Hybrid Form",
+  "type": "script",
+  "_id": "Zqb9LaHRZpPet2dU",
+  "author": "GDXePEMsAu5yRTkz",
+  "img": "icons/creatures/mammals/wolf-shadow-black.webp",
+  "scope": "global",
+  "command": "Void.HybridForm();",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.4",
+    "createdTime": 1785328804732,
+    "modifiedTime": 1785328871099,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!macros!Zqb9LaHRZpPet2dU"
+}

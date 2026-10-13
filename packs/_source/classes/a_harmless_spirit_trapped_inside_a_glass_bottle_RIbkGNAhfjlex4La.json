@@ -1,0 +1,36 @@
+{
+  "folder": "IFoc5w9N6v1WZpF6",
+  "name": "a harmless spirit trapped inside a glass bottle",
+  "type": "loot",
+  "_id": "RIbkGNAhfjlex4La",
+  "img": "icons/magic/unholy/orb-hands-pink.webp",
+  "system": {
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "description": "",
+    "quantity": 1,
+    "actions": {}
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783816863735,
+    "modifiedTime": 1783819577154,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!RIbkGNAhfjlex4La"
+}

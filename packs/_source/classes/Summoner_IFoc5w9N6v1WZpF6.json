@@ -1,0 +1,23 @@
+{
+  "type": "Item",
+  "folder": "7v4rk8aUOc9l81kD",
+  "name": "Summoner",
+  "color": null,
+  "sorting": "a",
+  "_id": "IFoc5w9N6v1WZpF6",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783816856242,
+    "modifiedTime": 1783816856242,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!IFoc5w9N6v1WZpF6"
+}

@@ -1,0 +1,114 @@
+{
+  "folder": "a4WtoS9eVEPuaynv",
+  "name": "Apex Hunter",
+  "type": "feature",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "<p>The bonus die from your Hybrid Form increases to 1d8.</p>",
+    "resource": null,
+    "actions": {},
+    "originItemType": null,
+    "multiclassOrigin": false,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "featureForm": "passive"
+  },
+  "effects": [
+    {
+      "_id": "YyJLc4bZq06aTe6r",
+      "name": "Hybrid Form - Apex Hunter",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.damage.physical.dice",
+            "type": "add",
+            "value": "+1d8",
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.bonuses.damage.magical.dice",
+            "type": "add",
+            "value": "+1d8",
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.bonuses.roll.action.dice",
+            "type": "add",
+            "value": "+1d8",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "disabled": true,
+      "start": {
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null,
+        "time": 0
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1783861227357,
+        "modifiedTime": 1783952288842,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!wzcb3ulBdZXilzTS.YyJLc4bZq06aTe6r"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783861201254,
+    "modifiedTime": 1783861214020,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "_id": "wzcb3ulBdZXilzTS",
+  "sort": 0,
+  "_key": "!items!wzcb3ulBdZXilzTS"
+}

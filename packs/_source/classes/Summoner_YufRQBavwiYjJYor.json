@@ -1,0 +1,88 @@
+{
+  "name": "Summoner",
+  "type": "class",
+  "_id": "YufRQBavwiYjJYor",
+  "img": "modules/the-void-unofficial/images/summoner.webp",
+  "system": {
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "description": "<p>As a summoner, you harness your occult training to call forth and command otherworldly entities that act on your behalf.</p><p></p><h3>Character Description</h3><p>*Choose one (or more) from each line, or write your own description.*</p><p>- **Clothes that are:** somber, majestic, ceremonial, motley, minimalistic, bejeweled</p><p>- **Eyes like:** carnations, earth, endless ocean, fire, ivy, lilacs, night, seafoam, winter</p><p>- **Body that's:** broad, carved, curvy, lanky, rotund, short, stocky, tall, thin, tiny, toned</p><p>- **Skin the color of:** ashes, clover, falling snow, fine sand, obsidian, rose, sapphire, wisteria</p><p>- **Attitude like:** a gravedigger, a peacock, an oracle, a fanatic, a gardener</p>",
+    "domains": [
+      "blood",
+      "splendor"
+    ],
+    "classItems": [],
+    "hitPoints": 6,
+    "evasion": 10,
+    "features": [
+      {
+        "type": "hope",
+        "item": "Compendium.the-void-unofficial.classes.Item.m59pQotqXiwSRRQY"
+      },
+      {
+        "type": "class",
+        "item": "Compendium.the-void-unofficial.classes.Item.MzJhWr64EXJyp1rd"
+      }
+    ],
+    "inventory": {
+      "take": [
+        "Compendium.the-void-unofficial.classes.Item.hMST9iizQP1yz0MG"
+      ],
+      "choiceA": [
+        "Compendium.daggerheart.consumables.Item.tPfKtKRRjv8qdSqy",
+        "Compendium.daggerheart.consumables.Item.b6vGSPFWOlzZZDLO"
+      ],
+      "choiceB": [
+        "Compendium.the-void-unofficial.classes.Item.RIbkGNAhfjlex4La",
+        "Compendium.the-void-unofficial.classes.Item.mdPw4javU81Lj9ts"
+      ]
+    },
+    "characterGuide": {
+      "suggestedTraits": {
+        "agility": 0,
+        "strength": -1,
+        "finesse": 1,
+        "instinct": 1,
+        "presence": 0,
+        "knowledge": 2
+      },
+      "suggestedPrimaryWeapon": "Compendium.daggerheart.weapons.Item.Yk8pTEmyLLi4095S",
+      "suggestedSecondaryWeapon": null,
+      "suggestedArmor": "Compendium.daggerheart.armors.Item.nibfdNtp2PtxvbVz"
+    },
+    "backgroundQuestions": [
+      "Someone in your community forbade you from pursuing your magical practice. Who were they, and why did you reject their authority?",
+      "When you summon otherworldly entities, what precautions do you take to ensure nothing else crosses over?",
+      "You somehow lost control of an entity, which now wanders the world. What do you fear it might do before you banish it?"
+    ],
+    "connections": [
+      "You once asked me to research an occult ritual for you. Why did I refuse?",
+      "What question do you need my help to answer?",
+      "What part of yourself do you see in me? How do you treat me because of it?"
+    ],
+    "isMulticlass": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 500000,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783816533729,
+    "modifiedTime": 1783953295763,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!YufRQBavwiYjJYor"
+}

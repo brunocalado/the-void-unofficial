@@ -1,0 +1,39 @@
+{
+  "name": "Knightly Bulwark",
+  "type": "feature",
+  "system": {
+    "featureForm": "passive",
+    "description": "When you take Severe damage, the Death Knight takes one of the Hit Points instead and then disappears.",
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "resource": null,
+    "actions": {},
+    "originItemType": null,
+    "multiclassOrigin": false
+  },
+  "img": "icons/magic/symbols/star-solid-gold.webp",
+  "folder": "Jk2xNMbkSojGMf7f",
+  "_id": "QHV7ZAhVUY2BZlhg",
+  "effects": [],
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783817706064,
+    "modifiedTime": 1783819577337,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "sort": 200000,
+  "_key": "!items!QHV7ZAhVUY2BZlhg"
+}

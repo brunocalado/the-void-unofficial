@@ -1,0 +1,142 @@
+{
+  "name": "Brand of Castigation",
+  "type": "domainCard",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "folder": "B4voMeq30L2Pazmp",
+  "system": {
+    "description": "<p>When you succeed on an attack roll against a target, you can mark a Stress to *Brand* them until you take a long rest or cast this spell again. You always know the direction of the *Branded* target. If the *Branded* target deals damage to you, you can remove the *Branded* condition to make them mark 2 Stress.</p>",
+    "resource": null,
+    "actions": {
+      "oKauYNt4COLfisrq": {
+        "type": "effect",
+        "_id": "oKauYNt4COLfisrq",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Mark a Stress to *Brand*",
+        "range": ""
+      },
+      "BGwNGeVJWI9RFrnk": {
+        "type": "damage",
+        "_id": "BGwNGeVJWI9RFrnk",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "parts": {
+            "stress": {
+              "applyTo": "stress",
+              "resultBased": false,
+              "value": {
+                "multiplier": "flat",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "bonus": null,
+                "custom": {
+                  "enabled": true,
+                  "formula": "2"
+                }
+              },
+              "valueAlt": {
+                "multiplier": "flat",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "bonus": null,
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                }
+              },
+              "base": false,
+              "type": []
+            }
+          },
+          "includeBase": false,
+          "direct": false
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "name": "Damage: 2 Stress",
+        "range": ""
+      }
+    },
+    "domain": "blood",
+    "level": 2,
+    "recallCost": 1,
+    "type": "spell",
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "_id": "PSmPSePtJexi0L2T",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783811695408,
+    "modifiedTime": 1783819577597,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!PSmPSePtJexi0L2T"
+}

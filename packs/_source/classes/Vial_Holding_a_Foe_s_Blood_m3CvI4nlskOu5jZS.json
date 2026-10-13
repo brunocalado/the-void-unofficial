@@ -1,0 +1,36 @@
+{
+  "folder": "PVqUTo8V28SqKhPE",
+  "name": "Vial Holding a Foe’s Blood",
+  "type": "loot",
+  "_id": "m3CvI4nlskOu5jZS",
+  "img": "icons/consumables/potions/vial-cork-red.webp",
+  "system": {
+    "description": "",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1761935522941,
+    "modifiedTime": 1783819577155,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_key": "!items!m3CvI4nlskOu5jZS"
+}

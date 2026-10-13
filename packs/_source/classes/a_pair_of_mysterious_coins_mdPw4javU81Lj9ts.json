@@ -1,0 +1,36 @@
+{
+  "folder": "IFoc5w9N6v1WZpF6",
+  "name": "a pair of mysterious coins",
+  "type": "loot",
+  "_id": "mdPw4javU81Lj9ts",
+  "img": "icons/commodities/currency/coin-embossed-skull-silver.webp",
+  "system": {
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "description": "",
+    "quantity": 1,
+    "actions": {}
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783816913007,
+    "modifiedTime": 1783819577155,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!mdPw4javU81Lj9ts"
+}

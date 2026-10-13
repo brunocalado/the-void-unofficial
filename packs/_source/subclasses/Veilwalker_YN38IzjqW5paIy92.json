@@ -1,0 +1,76 @@
+{
+  "folder": "FARLhv4nL8wG8fRz",
+  "name": "Veilwalker",
+  "type": "feature",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "<p>You can briefly slip into the realm between the living and the dead. Mark a Stress to move up to Close range through creatures and objects.</p>",
+    "resource": null,
+    "actions": {
+      "G9uWFUkbvUUPJf6x": {
+        "type": "effect",
+        "_id": "G9uWFUkbvUUPJf6x",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Mark a Stress",
+        "range": ""
+      }
+    },
+    "originItemType": null,
+    "multiclassOrigin": false,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1761940899065,
+    "modifiedTime": 1783858848944,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_id": "YN38IzjqW5paIy92",
+  "sort": 50000,
+  "_key": "!items!YN38IzjqW5paIy92"
+}

@@ -1,8 +1,0 @@
-2026/07/28-14:46:20.823 5058 Recovering log #3047
-2026/07/28-14:46:20.827 5058 Delete type=0 #3047
-2026/07/28-14:46:20.827 5058 Delete type=3 #3046
-2026/07/28-15:38:37.738 5b4c Level-0 table #3051: started
-2026/07/28-15:38:37.738 5b4c Level-0 table #3051: 0 bytes OK
-2026/07/28-15:38:37.739 5b4c Delete type=0 #3049
-2026/07/28-15:38:37.740 5b4c Manual compaction at level-0 from '!actors!0IWZIrFaZeDruAl7' @ 72057594037927935 : 1 .. '!folders!lltllvKCpD1MamXV' @ 0 : 0; will stop at (end)
-2026/07/28-15:38:37.741 5b4c Manual compaction at level-1 from '!actors!0IWZIrFaZeDruAl7' @ 72057594037927935 : 1 .. '!folders!lltllvKCpD1MamXV' @ 0 : 0; will stop at (end)

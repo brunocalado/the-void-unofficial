@@ -1,0 +1,23 @@
+{
+  "type": "Item",
+  "folder": null,
+  "name": "Class Features",
+  "color": "#7d7d7d",
+  "sorting": "m",
+  "_id": "S4dTxJcuo1VW8o1E",
+  "description": "",
+  "sort": 100000,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.345",
+    "systemId": "daggerheart",
+    "systemVersion": "1.0.1",
+    "createdTime": 1754915994792,
+    "modifiedTime": 1754915995003,
+    "lastModifiedBy": "B6txN98GXXemj0TE"
+  },
+  "_key": "!folders!S4dTxJcuo1VW8o1E"
+}

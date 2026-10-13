@@ -1,0 +1,92 @@
+{
+  "folder": "hBBKhzfTpvrZGqjJ",
+  "name": "Grim Psychometry",
+  "type": "feature",
+  "_id": "TGTBooD83OWXyQj1",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "<p>Make a Spellcast Roll (12) to inspect a location within Very Close range. On a success, you have a vision of the last creature that committed violence there. </p><p>Until you take a long rest or use this feature again, you have advantage on action rolls to track them or recall information about them.</p>",
+    "resource": null,
+    "actions": {
+      "1T4pXbeWLlOO3iEV": {
+        "type": "attack",
+        "_id": "1T4pXbeWLlOO3iEV",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "parts": {},
+          "includeBase": false,
+          "direct": false
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "spellcast",
+          "trait": null,
+          "difficulty": 12,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Spellcast Roll (12)",
+        "range": ""
+      }
+    },
+    "originItemType": null,
+    "multiclassOrigin": false,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1761935156623,
+    "modifiedTime": 1783947257516,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_key": "!items!TGTBooD83OWXyQj1"
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Second Circle - Shambling Corpse",
+  "type": "feature",
+  "system": {
+    "featureForm": "passive",
+    "description": "You can summon Shambling Corpses using your Second Circle.",
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "resource": null,
+    "actions": {
+      "nxYx8NrUc5aALCLk": {
+        "type": "summon",
+        "_id": "nxYx8NrUc5aALCLk",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "summon": [
+          {
+            "actorUUID": "Compendium.daggerheart.adversaries.Actor.2nXz4ilAY4xuhKLm",
+            "count": "1"
+          }
+        ],
+        "name": "Summon",
+        "range": ""
+      }
+    },
+    "originItemType": null,
+    "multiclassOrigin": false
+  },
+  "img": "icons/magic/symbols/star-solid-gold.webp",
+  "folder": "pYDZVBaUnk460QCK",
+  "_id": "7oFN0erXXlKAdDJ3",
+  "effects": [],
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783817473538,
+    "modifiedTime": 1783958377429,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "sort": 100000,
+  "_key": "!items!7oFN0erXXlKAdDJ3"
+}

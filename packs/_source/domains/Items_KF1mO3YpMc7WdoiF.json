@@ -1,0 +1,23 @@
+{
+  "type": "Item",
+  "folder": "g7LcGoHrR6OLf9jq",
+  "name": "Items",
+  "color": null,
+  "sorting": "a",
+  "_id": "KF1mO3YpMc7WdoiF",
+  "description": "",
+  "sort": 100000,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783812017592,
+    "modifiedTime": 1783812019472,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!KF1mO3YpMc7WdoiF"
+}

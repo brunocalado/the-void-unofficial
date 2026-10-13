@@ -1,0 +1,147 @@
+{
+  "folder": "FARLhv4nL8wG8fRz",
+  "name": "Hybrid Form",
+  "type": "feature",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "<p>You can take on a lupine Hybrid Form.</p><p>Mark a Stress to enter that form until all your Stress is marked or the scene ends. While in the form, you gain a [[/r 1d4]] bonus to your action and damage rolls.</p><p>Set Token Image with {{{path}}}</p>",
+    "resource": null,
+    "actions": {
+      "KMBWNiJazNa0ahIq": {
+        "type": "macro",
+        "_id": "KMBWNiJazNa0ahIq",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "macro": "Compendium.the-void-unofficial.macros.Macro.Zqb9LaHRZpPet2dU",
+        "name": "Mark Stress",
+        "range": "self"
+      }
+    },
+    "originItemType": null,
+    "multiclassOrigin": false,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Hybrid Form",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.damage.physical.dice",
+            "type": "add",
+            "value": "+1d4",
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.bonuses.damage.magical.dice",
+            "type": "add",
+            "value": "+1d4",
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.bonuses.roll.action.dice",
+            "type": "add",
+            "value": "+1d4",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "_id": "w9kMU0NfeiHEPc80",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "disabled": true,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.5.2",
+        "createdTime": 1783860810893,
+        "modifiedTime": 1783952253362,
+        "lastModifiedBy": "GDXePEMsAu5yRTkz",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!JIO4bvmWGH4tTXpQ.w9kMU0NfeiHEPc80"
+    }
+  ],
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.365",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.4",
+    "createdTime": 1761940783567,
+    "modifiedTime": 1785329275882,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_id": "JIO4bvmWGH4tTXpQ",
+  "sort": 300000,
+  "_key": "!items!JIO4bvmWGH4tTXpQ"
+}

@@ -1,0 +1,76 @@
+{
+  "folder": "FARLhv4nL8wG8fRz",
+  "name": "The Beast Within",
+  "type": "feature",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "<p>When you gain a Hope while in Hybrid Form, you also mark a Stress.</p><p></p>",
+    "resource": null,
+    "actions": {
+      "XTRbygJFu5FkFEZZ": {
+        "type": "effect",
+        "_id": "XTRbygJFu5FkFEZZ",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Mark a Stress",
+        "range": ""
+      }
+    },
+    "originItemType": null,
+    "multiclassOrigin": false,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1762177808135,
+    "modifiedTime": 1783860987915,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_id": "XeSsopeDDreSRv5A",
+  "sort": 0,
+  "_key": "!items!XeSsopeDDreSRv5A"
+}

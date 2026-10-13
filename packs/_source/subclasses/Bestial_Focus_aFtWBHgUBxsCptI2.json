@@ -1,0 +1,96 @@
+{
+  "folder": "EqGupnJ3ngHt4QMQ",
+  "name": "Bestial Focus",
+  "type": "feature",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "<p>Once per rest, you can place a domain card into your vault, then clear a number of Stress equal to the card's Recall Cost.</p>",
+    "resource": null,
+    "actions": {},
+    "originItemType": null,
+    "multiclassOrigin": false,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Feral Hide",
+      "type": "base",
+      "system": {
+        "rangeDependence": {
+          "enabled": false,
+          "type": "withinRange",
+          "target": "hostile",
+          "range": "melee"
+        },
+        "changes": [
+          {
+            "key": "system.damageThresholds.severe",
+            "value": "@system.proficiency",
+            "priority": null,
+            "type": "add"
+          },
+          {
+            "key": "system.damageThresholds.major",
+            "value": "@system.proficiency",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "_id": "rOdpVbqwuw4oMrXY",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.363",
+        "systemId": "daggerheart",
+        "systemVersion": "1.1.2",
+        "createdTime": 1761941723918,
+        "modifiedTime": 1761941806743,
+        "lastModifiedBy": "YUtlcC1DVzkirPaJ"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!aFtWBHgUBxsCptI2.rOdpVbqwuw4oMrXY"
+    }
+  ],
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1761941504926,
+    "modifiedTime": 1783947561144,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_id": "aFtWBHgUBxsCptI2",
+  "sort": 50000,
+  "_key": "!items!aFtWBHgUBxsCptI2"
+}

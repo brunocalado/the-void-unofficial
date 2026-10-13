@@ -1,0 +1,60 @@
+{
+  "folder": "Qc0OcDD9kBQZqW9S",
+  "name": "Order of the Specter",
+  "type": "subclass",
+  "_id": "zkpNSVJfpnR0InYL",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "",
+    "spellcastingTrait": "agility",
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.8EGGJmnqPBs9CrO9"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.ZYdJamwMgRsiG733"
+      },
+      {
+        "type": "foundation",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.YN38IzjqW5paIy92"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.h3bzYGrnwkKQBJ6d"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.J0dSSmzGB6JDxgR2"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "linkedClass": "Compendium.the-void-unofficial.classes.Item.9X2envWaXGSWx82V",
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1761940121873,
+    "modifiedTime": 1783859803057,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_key": "!items!zkpNSVJfpnR0InYL"
+}

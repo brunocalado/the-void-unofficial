@@ -1,0 +1,23 @@
+{
+  "name": "Level 01",
+  "type": "Item",
+  "folder": "g7LcGoHrR6OLf9jq",
+  "_id": "qGzyJE6wdNhkoxjj",
+  "description": "",
+  "sorting": "a",
+  "sort": 0,
+  "color": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783811695386,
+    "modifiedTime": 1783811695386,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!qGzyJE6wdNhkoxjj"
+}

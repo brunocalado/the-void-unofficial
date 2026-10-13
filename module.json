@@ -13,9 +13,6 @@
   ],
   "styles": [
     {
-      "src": "styles/warlock-favor.css"
-    },
-    {
       "src": "styles/hybrid-form.css"
     }
   ],
@@ -58,32 +55,6 @@
       "banner": "modules/the-void-unofficial/images/banner.webp"
     },
     {
-      "name": "ancestries",
-      "label": "Ancestries",
-      "path": "packs/ancestries",
-      "type": "Item",
-      "system": "daggerheart",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      },
-      "flags": {},
-      "banner": "modules/the-void-unofficial/images/banner.webp"
-    },
-    {
-      "name": "communities",
-      "label": "Communities",
-      "path": "packs/communities",
-      "type": "Item",
-      "system": "daggerheart",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      },
-      "flags": {},
-      "banner": "modules/the-void-unofficial/images/banner.webp"
-    },
-    {
       "name": "domains",
       "label": "Domains",
       "path": "packs/domains",
@@ -93,32 +64,6 @@
         "ASSISTANT": "OWNER"
       },
       "system": "daggerheart",
-      "flags": {},
-      "banner": "modules/the-void-unofficial/images/banner.webp"
-    },
-    {
-      "label": "Transformations",
-      "type": "Item",
-      "name": "transformations",
-      "path": "packs/transformations",
-      "system": "daggerheart",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      },
-      "flags": {},
-      "banner": "modules/the-void-unofficial/images/banner.webp"
-    },
-    {
-      "label": "Weapons",
-      "type": "Item",
-      "name": "weapons",
-      "path": "packs/weapons",
-      "system": "daggerheart",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      },
       "flags": {},
       "banner": "modules/the-void-unofficial/images/banner.webp"
     },
@@ -134,32 +79,6 @@
       },
       "flags": {},
       "banner": "modules/the-void-unofficial/images/banner.webp"
-    },
-    {
-      "label": "Adversaries / Environments",
-      "type": "Actor",
-      "name": "adversaries--environments",
-      "path": "packs/adversaries--environments",
-      "system": "daggerheart",
-      "ownership": {
-        "PLAYER": "NONE",
-        "ASSISTANT": "OWNER"
-      },
-      "flags": {},
-      "banner": "modules/the-void-unofficial/images/banner.webp"
-    },
-    {
-      "name": "void-adv-features",
-      "label": "Void Features",
-      "path": "packs/void-adv-features",
-      "type": "Item",
-      "system": "daggerheart",
-      "ownership": {
-        "PLAYER": "NONE",
-        "ASSISTANT": "OWNER"
-      },
-      "flags": {},
-      "banner": "modules/the-void-unofficial/images/banner.webp"
     }
   ],
   "packFolders": [
@@ -168,22 +87,16 @@
       "sorting": "a",
       "color": "#ad0000",
       "packs": [
-        "void-adv-features",
         "classes",
         "subclasses",
-        "ancestries",
         "domains",
-        "communities",
-        "transformations",
-        "weapons",
-        "macros",
-        "adversaries--environments"
+        "macros"
       ],
       "folders": []
     }
   ],
   "url": "https://github.com/brunocalado/the-void-unofficial",
-  "manifest": "https://raw.githubusercontent.com/brunocalado/the-void-unofficial/main/module.json",
-  "download": "https://codeload.github.com/brunocalado/the-void-unofficial/zip/main",
+  "manifest": "https://github.com/brunocalado/the-void-unofficial/releases/latest/download/module.json",
+  "download": "https://github.com/brunocalado/the-void-unofficial/releases/latest/download/module.zip",
   "flags": {}
 }

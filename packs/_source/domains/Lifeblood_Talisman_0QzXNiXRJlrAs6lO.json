@@ -1,0 +1,78 @@
+{
+  "name": "Lifeblood Talisman",
+  "type": "domainCard",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "folder": "qGzyJE6wdNhkoxjj",
+  "system": {
+    "description": "<p>Mark a Hit Point to conjure a talisman infused with your life essence. When the bearer of the talisman would take Severe or greater damage, they can destroy the talisman and reduce the damage by two thresholds. The talisman otherwise disappears when you take a rest or cast this spell again.</p>",
+    "resource": null,
+    "actions": {
+      "bmhXNX2ktcW1KMqz": {
+        "type": "macro",
+        "_id": "bmhXNX2ktcW1KMqz",
+        "systemPath": "actions",
+        "baseAction": false,
+        "description": "",
+        "chatDisplay": true,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hitPoints",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "macro": "Compendium.the-void-unofficial.macros.Macro.9j435oaGohjTVpyK",
+        "name": "Conjure Talisman",
+        "range": ""
+      }
+    },
+    "domain": "blood",
+    "level": 1,
+    "recallCost": 0,
+    "type": "spell",
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "_id": "0QzXNiXRJlrAs6lO",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.3",
+    "createdTime": 1783811695407,
+    "modifiedTime": 1783983451989,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!0QzXNiXRJlrAs6lO"
+}

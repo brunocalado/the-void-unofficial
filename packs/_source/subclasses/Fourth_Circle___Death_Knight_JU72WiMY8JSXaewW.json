@@ -1,0 +1,39 @@
+{
+  "name": "Fourth Circle - Death Knight",
+  "type": "feature",
+  "system": {
+    "featureForm": "passive",
+    "description": "You can summon one Death Knight at a time using your Fourth Circle.",
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "resource": null,
+    "actions": {},
+    "originItemType": null,
+    "multiclassOrigin": false
+  },
+  "img": "icons/magic/symbols/star-solid-gold.webp",
+  "folder": "Jk2xNMbkSojGMf7f",
+  "_id": "JU72WiMY8JSXaewW",
+  "effects": [],
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783817696817,
+    "modifiedTime": 1783819577335,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "sort": 100000,
+  "_key": "!items!JU72WiMY8JSXaewW"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Blood",
+  "type": "Item",
+  "color": "#8a0303",
+  "_id": "g7LcGoHrR6OLf9jq",
+  "description": "",
+  "folder": null,
+  "sorting": "a",
+  "sort": 200000,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783811695386,
+    "modifiedTime": 1783811695427,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!g7LcGoHrR6OLf9jq"
+}

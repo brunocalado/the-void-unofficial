@@ -1,0 +1,72 @@
+{
+  "name": "Theurgy",
+  "type": "subclass",
+  "_id": "CPp49GJymx2zqDCq",
+  "img": "modules/the-void-unofficial/images/summoner.webp",
+  "system": {
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "description": "",
+    "spellcastingTrait": null,
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.7U4qdkdzGB6INR0L"
+      },
+      {
+        "type": "foundation",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.uGAl2F9hIDwgamcx"
+      },
+      {
+        "type": "foundation",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.zc1Gfhp0041tWVtS"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.wYlAjI2Tb6DCfVfV"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.oHefvFb6J5qbWOmY"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.rfJzXdbW1PSWT9kI"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.OkXjJrC2PIIbUzko"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.Xwv6dldzXpL3Qu5n"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "linkedClass": "Compendium.the-void-unofficial.classes.Item.YufRQBavwiYjJYor"
+  },
+  "effects": [],
+  "folder": "UPZh9rsNtDVOfQzM",
+  "sort": 200000,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783817339824,
+    "modifiedTime": 1783819577334,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!CPp49GJymx2zqDCq"
+}

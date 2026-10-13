@@ -15,7 +15,7 @@ The content in this module is from [https://www.daggerheart.com/thevoid/](https:
 Go to **modules** and paste the link. 
 
 ```js
-https://raw.githubusercontent.com/brunocalado/the-void-unofficial/main/module.json
+https://github.com/brunocalado/the-void-unofficial/releases/latest/download/module.json
 ```
 
 # Commands
@@ -25,8 +25,6 @@ The module exposes a few commands on the global `Void` object. Call them from a 
 | Command | Description |
 | :--- | :--- |
 | `Void.DomainCards("Lifeblood Talisman")` | Runs the effect registered for a domain card. Each card does its own thing — *Lifeblood Talisman* posts a chat card with the talisman, which any player can drag onto their character sheet. |
-| `Void.ComboStrikes()` | Rolls the Brawler's Combo Strike: pick a die, keep rolling while each result is equal to or higher than the last, and post the total damage to chat. |
-| `Void.WarlockFavor()` | Recharges the Warlock's Favor Spheres. |
 | `Void.HybridForm()` | Toggles the Order of the Lycan's Hybrid Form — the same action as the wolf button on the character sheet. While transformed, the token's image, art scale (1.5x, same grid footprint) and light are taken from the `Set Token Image with {{{path}}}` marker in the unlocked Hybrid Form item's description, and revert automatically on toggling off. |
 
 # Changelog
@@ -35,7 +33,6 @@ You can read about changes at [CHANGELOG](CHANGELOG.md)
 
 # License
 
-- Dread: https://unsplash.com/pt-br/fotografias/uma-foto-em-preto-e-branco-de-um-cranio-humano-1PtM6b85sdw
 - Blood: https://unsplash.com/pt-br/fotografias/a-mao-de-uma-pessoa-com-sangue-nela-9KF7A8PJFF8
 - Summoner: https://unsplash.com/pt-br/fotografias/um-logotipo-vermelho-e-branco-kqdl9njdrvs
 

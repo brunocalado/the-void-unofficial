@@ -1,0 +1,76 @@
+{
+  "name": "Necromancy",
+  "type": "subclass",
+  "_id": "EmFCq5exaahulMDG",
+  "img": "modules/the-void-unofficial/images/summoner.webp",
+  "system": {
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "description": "",
+    "spellcastingTrait": "knowledge",
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.bHwzeCVz0Ouy23Tc"
+      },
+      {
+        "type": "foundation",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.qzI9KKHsoLrKtx7x"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.Mctq5aouyioyeUir"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.UXD91Ovmi6jgGMbC"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.QFaBZMUQVwusCMmM"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.5jgF2jDcmid2Yp2f"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.JU72WiMY8JSXaewW"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.QHV7ZAhVUY2BZlhg"
+      },
+      {
+        "type": "foundation",
+        "item": "Compendium.the-void-unofficial.subclasses.Item.7oFN0erXXlKAdDJ3"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "linkedClass": "Compendium.the-void-unofficial.classes.Item.YufRQBavwiYjJYor"
+  },
+  "effects": [],
+  "folder": "UPZh9rsNtDVOfQzM",
+  "sort": 100000,
+  "ownership": {
+    "default": 0,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1783817324320,
+    "modifiedTime": 1783958242444,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!EmFCq5exaahulMDG"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "the-void-unofficial",
+  "private": true,
+  "description": "Build tooling for the Void for Daggerheart compendium packs.",
+  "scripts": {
+    "pack": "node tools/build-packs.mjs pack",
+    "unpack": "node tools/build-packs.mjs unpack"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.5"
+  }
+}

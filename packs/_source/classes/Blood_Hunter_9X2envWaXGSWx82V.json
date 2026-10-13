@@ -1,0 +1,99 @@
+{
+  "name": "Blood Hunter",
+  "type": "class",
+  "_id": "9X2envWaXGSWx82V",
+  "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+  "system": {
+    "description": "<p>As a blood hunter, you harness the power of hemocraft—that is, blood magic—in your relentless pursuit of evil creatures.</p><p></p><h3>Suggested Traits</h3><p></p><p>+1 Instinct, 0 Presence, 0 Knowledge</p><p></p><p>- **Mutant/Specter:** +2 Agility, −1 Strength, +1 Finesse</p><p>- **Lycan:** +1 Agility, +2 Strength, −1 Finesse</p><p></p><h3>Suggested Primary Weapon</h3><ul><li><p>**Mutant/Specter:** Longsword (Agility Melee, d10+3 phy, Two-Handed)</p></li><li><p>**Lycan:** Battleaxe (Strength Melee, d10+3 phy, Two-Handed)</p></li></ul><p></p><h3>Suggested Armor</h3><p>Leather Armor (Thresholds 6/13, Score 3)</p><p></p><h3>Character Description</h3><p>Choose one (or more) from each line, or write your own description.</p><ul><li><p>**Clothes that are:** bloodstained, crimson, distressed, patched, rune-patterned, snug, spiky</p></li><li><p>**Eyes like:** carnations, earth, endless ocean, fire, ivy, lilacs, night, seafoam, winter</p></li><li><p>**Body that's:** broad, carved, curvy, lanky, rotund, short, stocky, tall, thin, tiny, toned</p></li><li><p>**Skin the color of:** ashes, clover, falling snow, fine sand, obsidian, rose, sapphire, wisteria</p></li><li><p>**Attitude like:** a stern mentor, a dashing vampire, a starving wolf, a surgeon, a thundercloud, a trapdoor spider</p></li></ul><p></p><p></p>",
+    "domains": [
+      "blood",
+      "bone"
+    ],
+    "classItems": [],
+    "hitPoints": 6,
+    "evasion": 11,
+    "features": [
+      {
+        "type": "hope",
+        "item": "Compendium.the-void-unofficial.classes.Item.gugHbXBWP24CFTJZ"
+      },
+      {
+        "type": "class",
+        "item": "Compendium.the-void-unofficial.classes.Item.otb0ThXWuqQzzWho"
+      },
+      {
+        "type": "class",
+        "item": "Compendium.the-void-unofficial.classes.Item.TGTBooD83OWXyQj1"
+      }
+    ],
+    "subclasses": [
+      "Compendium.the-void-unofficial.subclasses.Item.zkpNSVJfpnR0InYL",
+      "Compendium.the-void-unofficial.subclasses.Item.1PPk39iarFpWylOi",
+      "Compendium.the-void-unofficial.subclasses.Item.4Jaekd41DdaPdWkw"
+    ],
+    "inventory": {
+      "take": [
+        "Compendium.daggerheart.classes.Item.hMST9iizQP1yz0MG",
+        "Compendium.daggerheart.classes.Item.uoG5iq09mxJPXfmk",
+        "Compendium.daggerheart.classes.Item.zqeXrJTd1geX73Pw"
+      ],
+      "choiceA": [
+        "Compendium.daggerheart.consumables.Item.tPfKtKRRjv8qdSqy",
+        "Compendium.daggerheart.consumables.Item.b6vGSPFWOlzZZDLO"
+      ],
+      "choiceB": [
+        "Compendium.the-void-unofficial.classes.Item.R0wYgWyPih4CpTE5",
+        "Compendium.the-void-unofficial.classes.Item.m3CvI4nlskOu5jZS"
+      ]
+    },
+    "characterGuide": {
+      "suggestedTraits": {
+        "agility": 2,
+        "strength": -1,
+        "finesse": 1,
+        "instinct": 1,
+        "presence": 0,
+        "knowledge": 0
+      },
+      "suggestedPrimaryWeapon": "Compendium.daggerheart.weapons.Item.Iv8BZM1R24QMT72M",
+      "suggestedSecondaryWeapon": null,
+      "suggestedArmor": "Compendium.daggerheart.armors.Item.nibfdNtp2PtxvbVz"
+    },
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    },
+    "backgroundQuestions": [
+      "What circumstances brought you into the art of hemocraft, and how do they shape your craft today?",
+      "Which blood relative taught you an important lesson, and how has that lesson kept you alive?",
+      "Who or what was your first kill?"
+    ],
+    "connections": [
+      "What have you heard about blood magic that makes you afraid of me or concerned for my well-being?",
+      "What act of bloodshed brought us together?",
+      "You and I learned to hunt together. What technique are we known for in our party?"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.365",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.4",
+    "createdTime": 1761933715273,
+    "modifiedTime": 1785328099015,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_key": "!items!9X2envWaXGSWx82V"
+}

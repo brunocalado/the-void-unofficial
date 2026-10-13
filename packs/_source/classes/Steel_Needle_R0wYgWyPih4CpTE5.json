@@ -1,0 +1,36 @@
+{
+  "folder": "PVqUTo8V28SqKhPE",
+  "name": "Steel Needle",
+  "type": "loot",
+  "_id": "R0wYgWyPih4CpTE5",
+  "img": "icons/tools/fasteners/pin-spiked.webp",
+  "system": {
+    "description": "",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Void for Daggerheart",
+      "page": null,
+      "artist": ""
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "YUtlcC1DVzkirPaJ": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.364",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.2",
+    "createdTime": 1761935392850,
+    "modifiedTime": 1783819577154,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_key": "!items!R0wYgWyPih4CpTE5"
+}
