@@ -2,9 +2,6 @@
 
 An unofficial, fan-made module with the same content published at [https://www.daggerheart.com/thevoid/](https://www.daggerheart.com/thevoid/), ready to use in Foundry VTT.
 
-<p align="center">
-  <img width="800" src="docs/preview.webp" alt="Void for Daggerheart compendiums in Foundry VTT">
-</p>
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Donate-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/mestredigital) [![More Modules](https://img.shields.io/badge/Foundry%20VTT-More%20Modules-red?style=for-the-badge&logo=gamepad)](https://mestredigital.online/pages/projetos-en)
 
