@@ -54,6 +54,44 @@
             opacity: 0.5;
         }
     }
+
+    /* Thumbnail grid in the DialogV2 shown when picking a Hybrid Form (see hybrid-form-dialog.js). */
+    .void-hybrid-form-picker-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .void-hybrid-form-picker-option {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        width: 90px;
+        padding: 6px;
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        background: none;
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--the-void-unofficial-lycan-accent);
+        }
+
+        img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+    }
+
+    /* The one footer button DialogV2 requires (see hybrid-form-dialog.js) — closing the window
+       (X) already cancels, so this exists only to satisfy that requirement, never to be seen. */
+    .void-hybrid-form-picker-hidden-button {
+        display: none;
+    }
 }
 
 /* Red pulse while transformed — glow breathes rather than sitting static, so the button reads as "active" at a glance. */

@@ -1,0 +1,37 @@
+<div class="tab void-hybrid-form-forms" data-group="primary" data-tab="forms">
+    <fieldset>
+        <legend>Hybrid Forms</legend>
+        <p class="hint">
+            Configure up to 5 token appearances. When entering Hybrid Form, you'll be asked to
+            choose between them (or it applies automatically if only one is configured).
+        </p>
+        <div class="void-hybrid-form-slots">
+            {{#each hybridFormForms as |slot|}}
+                <div class="void-hybrid-form-slot{{#if slot.empty}} empty{{/if}}">
+                    <button type="button" class="void-hybrid-form-slot-image" data-action="voidPickHybridFormImage" data-index="{{slot.index}}" data-tooltip="Choose an image">
+                        {{#if slot.empty}}
+                            <i class="fa-solid fa-image"></i>
+                        {{else}}
+                            <img src="{{slot.img}}" alt="">
+                        {{/if}}
+                    </button>
+                    {{#if slot.empty}}
+                        <span class="void-hybrid-form-slot-empty-label">Empty — click to add</span>
+                    {{else}}
+                        <label>
+                            Size
+                            <input type="number" data-void-field="size" data-index="{{slot.index}}" value="{{slot.size}}" min="1" step="1">
+                        </label>
+                        <label>
+                            Scale
+                            <input type="number" data-void-field="scale" data-index="{{slot.index}}" value="{{slot.scale}}" min="0.1" step="0.1">
+                        </label>
+                        <a class="void-hybrid-form-slot-clear" data-action="voidClearHybridFormImage" data-index="{{slot.index}}" data-tooltip="Delete">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    {{/if}}
+                </div>
+            {{/each}}
+        </div>
+    </fieldset>
+</div>

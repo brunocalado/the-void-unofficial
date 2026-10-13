@@ -1,6 +1,7 @@
 import * as VoidFeatures from './features.js';
 import { MODULE_ID } from './constants.js';
 import { onRenderActorSheet as onRenderHybridForm, onPreUpdateActor } from './hybrid-form.js';
+import { registerVoidFeatureSheet, ensureVoidFeatureSheet, ensureVoidFeatureSheetsInWorld } from './hybrid-form-sheet.js';
 
 console.log(`${MODULE_ID} | Module JS Loaded`);
 
@@ -9,6 +10,8 @@ Hooks.once('init', () => {
 
     window.Void = window.Void || {};
     Object.assign(window.Void, VoidFeatures);
+
+    registerVoidFeatureSheet();
 
     console.log(`${MODULE_ID} | Void features registered:`, Object.keys(VoidFeatures));
 });
@@ -21,9 +24,24 @@ Hooks.on('preUpdateActor', (actor, changed) => {
     onPreUpdateActor(actor, changed);
 });
 
+Hooks.on('createItem', item => {
+    ensureVoidFeatureSheet(item).catch(err => console.error(`${MODULE_ID} | Failed to set Hybrid Form's sheet class.`, err));
+});
+
+// `createItem` does NOT fire for items that arrive already embedded in an actor's own creation
+// payload (confirmed live: zero fires) — exactly what happens importing a character JSON with
+// its Hybrid Form items already present. This hook covers that path directly, so a freshly
+// imported/created actor doesn't need a page reload before its "Forms" tab appears.
+Hooks.on('createActor', actor => {
+    Promise.all([...actor.items].map(ensureVoidFeatureSheet)).catch(err =>
+        console.error(`${MODULE_ID} | Failed to set Hybrid Form's sheet class on a newly created actor's items.`, err)
+    );
+});
+
 Hooks.on('ready', async () => {
     if (game.system.id !== 'daggerheart') return;
     await registerVoidDomains();
+    await ensureVoidFeatureSheetsInWorld();
 });
 
 /**

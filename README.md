@@ -1,18 +1,16 @@
 # Void for Daggerheart
 
-This module is not official. This is a fanmade work.
-
-The content in this module is from [https://www.daggerheart.com/thevoid/](https://www.daggerheart.com/thevoid/).
+An unofficial, fan-made module with the same content published at [https://www.daggerheart.com/thevoid/](https://www.daggerheart.com/thevoid/), ready to use in Foundry VTT.
 
 <p align="center">
-  <img width="800" src="docs/preview.webp">
+  <img width="800" src="docs/preview.webp" alt="Void for Daggerheart compendiums in Foundry VTT">
 </p>
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Donate-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/mestredigital) [![More Modules](https://img.shields.io/badge/Foundry%20VTT-More%20Modules-red?style=for-the-badge&logo=gamepad)](https://mestredigital.online/pages/projetos-en)
 
-# Manual Instalation
+# Installation
 
-Go to **modules** and paste the link. 
+Requires Foundry VTT v14 and the Daggerheart system 2.10.11 or later. In **Add-on Modules**, click **Install Module** and paste this manifest link:
 
 ```js
 https://github.com/brunocalado/the-void-unofficial/releases/latest/download/module.json
@@ -24,8 +22,8 @@ The module exposes a few commands on the global `Void` object. Call them from a 
 
 | Command | Description |
 | :--- | :--- |
-| `Void.DomainCards("Lifeblood Talisman")` | Runs the effect registered for a domain card. Each card does its own thing — *Lifeblood Talisman* posts a chat card with the talisman, which any player can drag onto their character sheet. |
-| `Void.HybridForm()` | Toggles the Order of the Lycan's Hybrid Form — the same action as the wolf button on the character sheet. While transformed, the token's image, art scale (1.5x, same grid footprint) and light are taken from the `Set Token Image with {{{path}}}` marker in the unlocked Hybrid Form item's description, and revert automatically on toggling off. |
+| `Void.DomainCards("Lifeblood Talisman")` | Runs the effect registered for a domain card. Each card does its own thing. *Lifeblood Talisman* posts a chat card with the talisman, which any player can drag onto their character sheet. |
+| `Void.HybridForm()` | Toggles the Order of the Lycan's Hybrid Form, the same action as the wolf button on the character sheet. While transformed, the token gets a red glow and the image, size and scale set in the **Forms** tab of the unlocked Hybrid Form item. That tab holds up to 5 forms; with more than one, the player picks which to take. With none, the token uses the image from the `Set Token Image with {{{path}}}` marker in the item's description, at 1.5x art scale. Everything reverts when toggled off. |
 
 # Changelog
 

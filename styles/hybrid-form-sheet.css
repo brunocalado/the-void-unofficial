@@ -1,0 +1,100 @@
+/*!
+ * Void for Daggerheart
+ * Copyright (c) 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+.the-void-unofficial {
+    .void-hybrid-form-forms {
+        .hint {
+            margin: 0 0 6px;
+            font-size: var(--font-size-12, 12px);
+            color: var(--color-text-primary, #efe6d8);
+        }
+
+        .void-hybrid-form-slots {
+            /* Two forms per line: a single form only needs ~250px, so stacking one per
+               line wasted most of the sheet's width. */
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 4px 6px;
+        }
+    }
+
+    .void-hybrid-form-slot {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 3px 6px;
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+
+        &.empty {
+            opacity: 0.6;
+        }
+    }
+
+    .void-hybrid-form-slot-image {
+        flex: 0 0 auto;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        background: var(--color-bg, #0000);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        i {
+            font-size: 1.25rem;
+            /* The sheet's own button styles set a dark ink color meant for light buttons
+               elsewhere on the page, which is invisible against this dark background —
+               pinned explicitly rather than inherited. */
+            color: var(--color-text-secondary, #b5b3a4);
+            opacity: 0.5;
+        }
+
+        &:hover {
+            border-color: var(--the-void-unofficial-lycan-accent, #ad0000);
+        }
+    }
+
+    .void-hybrid-form-slot-empty-label {
+        font-size: var(--font-size-12, 12px);
+        font-style: italic;
+    }
+
+    .void-hybrid-form-slot label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: var(--font-size-12, 12px);
+
+        input[type='number'] {
+            width: 44px;
+            height: 26px;
+            text-align: center;
+        }
+    }
+
+    .void-hybrid-form-slot-clear {
+        margin-left: auto;
+        padding: 0 4px;
+        cursor: pointer;
+
+        &:hover {
+            color: var(--the-void-unofficial-lycan-accent, #ad0000);
+        }
+    }
+}

@@ -10,17 +10,12 @@ import {
     MODULE_ID,
     ORDER_OF_THE_LYCAN_FLAG,
     HYBRID_FORM_APPEARANCE_FLAG,
-    HYBRID_FORM_TOKEN_SNAPSHOT_FLAG
+    HYBRID_FORM_TOKEN_SNAPSHOT_FLAG,
+    HYBRID_FORM_EFFECT_NAMES
 } from './constants.js';
 import { escapeHtml, sendStyledChatMessage, resolveCharacterActor } from './helpers.js';
-
-/**
- * Names of the Active Effects that represent the Hybrid Form: the base form and the two
- * upgrades that replace it. Used only to recognise the effects — which one wins is decided
- * by {@link _getUnlockedHybridFormEffect}, not by this order.
- * @type {string[]}
- */
-const HYBRID_FORM_EFFECT_NAMES = ['Hybrid Form', 'Hybrid Form - Feral', 'Hybrid Form - Apex Hunter'];
+import { getForms } from './hybrid-form-forms.js';
+import { promptFormChoice } from './hybrid-form-dialog.js';
 
 /**
  * Rank of each subclass feature tier, matching the `featureState` counter the Daggerheart
@@ -176,17 +171,18 @@ function _getUnlockedHybridFormEffect(actor) {
  * document and issued as one batched `updateDocuments` call per parent.
  *
  * @param {foundry.documents.Actor} actor
- * @param {boolean} active - True when entering Hybrid Form, false when reverting.
+ * @param {foundry.documents.ActiveEffect|null} enabled - The effect to enable, or `null` when reverting to human form.
+ * @param {{img: string, size: number, scale: number}|null} chosenForm - The Forms-tab entry the
+ *   player picked (see {@link _resolveFormChoice}), or `null` to fall back to the legacy
+ *   description-marker appearance. Ignored when `enabled` is `null`.
  * @returns {Promise<void>}
  */
-async function _applyHybridFormEffects(actor, active) {
+async function _applyHybridFormEffects(actor, enabled, chosenForm) {
     const effects = _collectHybridFormEffects(actor);
     if (!effects.length) {
         ui.notifications.warn(`${actor.name} has no Hybrid Form effect to toggle.`);
         return;
     }
-
-    const enabled = active ? _getUnlockedHybridFormEffect(actor) : null;
 
     // An Item effect with `transfer: false` is never applied to the Actor and never shows up
     // on the sheet, so enabling it would silently do nothing. Surface that as authoring
@@ -213,7 +209,7 @@ async function _applyHybridFormEffects(actor, active) {
         )
     );
 
-    await _applyHybridFormAppearance(actor, enabled);
+    await _applyHybridFormAppearance(actor, enabled, chosenForm);
 }
 
 // ── Token appearance (image, scale, light) ───────────────────────
@@ -329,19 +325,24 @@ function _getLiveDependentTokens(actor) {
  * @param {foundry.documents.Actor} actor
  * @param {string} imagePath - Token image path, already validated by the caller
  *   (see {@link _isValidTokenTexturePath} and {@link _applyHybridFormAppearance}).
+ * @param {{size?: number, scale?: number}} [options]
+ * @param {number} [options.size=1] - Grid footprint (both width and height) while transformed.
+ * @param {number} [options.scale=APPEARANCE_IMAGE_SCALE] - Art scale while transformed.
  * @returns {Promise<void>}
  */
-async function _applyTokenTexture(actor, imagePath) {
+async function _applyTokenTexture(actor, imagePath, { size = 1, scale = APPEARANCE_IMAGE_SCALE } = {}) {
     const byScene = new Map();
 
     for (const token of _getLiveDependentTokens(actor)) {
         const updates = byScene.get(token.parent) ?? [];
         updates.push({
             _id: token.id,
+            width: size,
+            height: size,
             texture: {
                 src: imagePath,
-                scaleX: Math.sign(token.texture.scaleX || 1) * APPEARANCE_IMAGE_SCALE,
-                scaleY: Math.sign(token.texture.scaleY || 1) * APPEARANCE_IMAGE_SCALE
+                scaleX: Math.sign(token.texture.scaleX || 1) * scale,
+                scaleY: Math.sign(token.texture.scaleY || 1) * scale
             },
             ...(token.getFlag(MODULE_ID, HYBRID_FORM_TOKEN_SNAPSHOT_FLAG)
                 ? {}
@@ -349,7 +350,9 @@ async function _applyTokenTexture(actor, imagePath) {
                       [`flags.${MODULE_ID}.${HYBRID_FORM_TOKEN_SNAPSHOT_FLAG}`]: {
                           src: token.texture.src,
                           scaleX: token.texture.scaleX,
-                          scaleY: token.texture.scaleY
+                          scaleY: token.texture.scaleY,
+                          width: token.width,
+                          height: token.height
                       }
                   })
         });
@@ -378,7 +381,12 @@ async function _revertTokenTexture(actor) {
         const updates = byScene.get(token.parent) ?? [];
         updates.push({
             _id: token.id,
-            texture: snapshot,
+            texture: { src: snapshot.src, scaleX: snapshot.scaleX, scaleY: snapshot.scaleY },
+            // `?? 1` covers a snapshot written before this module tracked width/height —
+            // without it, an in-progress transformation would revert stuck at the Hybrid
+            // Form size instead of falling back to the token's normal 1x1 footprint.
+            width: snapshot.width ?? 1,
+            height: snapshot.height ?? 1,
             // The dotted `-=key` deletion syntax is deprecated in v14; a nested
             // ForcedDeletion sentinel is the replacement it now asks for.
             flags: { [MODULE_ID]: { [HYBRID_FORM_TOKEN_SNAPSHOT_FLAG]: new foundry.data.operators.ForcedDeletion() } }
@@ -404,19 +412,23 @@ async function _revertTokenTexture(actor) {
  * light once the override is gone, so — unlike the texture — no snapshot is
  * needed for it.
  *
- * The token image itself always falls back to {@link APPEARANCE_EFFECT_ICON} —
- * both when the tier's item has no `Set Token Image with {{{path}}}` marker at
- * all, and when the marker's path is set but rejected by the TokenDocument
- * schema (e.g. the shipped compendium item still has the literal `{{{path}}}`
- * placeholder, never replaced with real art). Either way Hybrid Form still
- * visibly does something instead of throwing or silently no-opping.
+ * When the tier's item has no Forms-tab entries configured, `chosenForm` is `null` and this
+ * falls back to the legacy description-marker behaviour: the token image always falls back
+ * to {@link APPEARANCE_EFFECT_ICON} — both when the tier's item has no `Set Token Image with
+ * {{{path}}}` marker at all, and when the marker's path is set but rejected by the
+ * TokenDocument schema (e.g. the shipped compendium item still has the literal `{{{path}}}`
+ * placeholder, never replaced with real art). Either way Hybrid Form still visibly does
+ * something instead of throwing or silently no-opping.
  *
  * @param {foundry.documents.Actor} actor
  * @param {foundry.documents.ActiveEffect|null} enabledEffect - The tier-appropriate
  *   Hybrid Form effect just enabled, or null when reverting to human form.
+ * @param {{img: string, size: number, scale: number}|null} chosenForm - The Forms-tab entry
+ *   the player picked (see {@link _resolveFormChoice}), or `null` to fall back to the legacy
+ *   description-marker appearance. Ignored when `enabledEffect` is `null`.
  * @returns {Promise<void>}
  */
-async function _applyHybridFormAppearance(actor, enabledEffect) {
+async function _applyHybridFormAppearance(actor, enabledEffect, chosenForm) {
     const existingLightEffect = _getAppearanceEffect(actor);
 
     if (!enabledEffect) {
@@ -425,23 +437,38 @@ async function _applyHybridFormAppearance(actor, enabledEffect) {
         return;
     }
 
-    const itemName = enabledEffect.parent?.name ?? enabledEffect.name;
-    const requestedImagePath = _extractTokenImagePath(enabledEffect.parent?.system?.description);
+    let imagePath;
+    let size;
+    let scale;
 
-    let imagePath = APPEARANCE_EFFECT_ICON;
-    if (!requestedImagePath) {
-        ui.notifications.info(
-            `"${itemName}" has no "Set Token Image with {{{path}}}" marker in its description; using the default wolf art instead.`
-        );
-    } else if (!_isValidTokenTexturePath(requestedImagePath)) {
-        ui.notifications.info(
-            `"${itemName}" has an invalid Set Token Image path ("${requestedImagePath}"); using the default wolf art instead.`
-        );
+    if (chosenForm) {
+        imagePath = chosenForm.img;
+        size = chosenForm.size;
+        scale = chosenForm.scale;
     } else {
-        imagePath = requestedImagePath;
+        // No Forms-tab entries configured for this tier's item: fall back to the legacy
+        // description-marker appearance, unchanged from before the Forms tab existed.
+        const itemName = enabledEffect.parent?.name ?? enabledEffect.name;
+        const requestedImagePath = _extractTokenImagePath(enabledEffect.parent?.system?.description);
+
+        imagePath = APPEARANCE_EFFECT_ICON;
+        size = 1;
+        scale = APPEARANCE_IMAGE_SCALE;
+
+        if (!requestedImagePath) {
+            ui.notifications.info(
+                `"${itemName}" has no "Set Token Image with {{{path}}}" marker in its description; using the default wolf art instead.`
+            );
+        } else if (!_isValidTokenTexturePath(requestedImagePath)) {
+            ui.notifications.info(
+                `"${itemName}" has an invalid Set Token Image path ("${requestedImagePath}"); using the default wolf art instead.`
+            );
+        } else {
+            imagePath = requestedImagePath;
+        }
     }
 
-    await _applyTokenTexture(actor, imagePath);
+    await _applyTokenTexture(actor, imagePath, { size, scale });
 
     const data = {
         name: 'Hybrid Form — Appearance',
@@ -460,14 +487,72 @@ async function _applyHybridFormAppearance(actor, enabledEffect) {
 }
 
 /**
+ * Resolves which Forms-tab entry (if any) to use when entering Hybrid Form.
+ *
+ * Resolved *before* any Active Effect is touched, so a cancelled dialog is a clean no-op:
+ * nothing has been written yet, so there's nothing to roll back.
+ *
+ * @param {foundry.documents.Item} item - The tier item granting the effect being enabled.
+ * @returns {Promise<{img: string, size: number, scale: number}|null|undefined>}
+ *   `null` when the item has no configured forms (caller should fall back to the legacy
+ *   description-marker appearance); the chosen form object; or `undefined` if the player
+ *   cancelled the picker dialog (caller should abort the whole toggle).
+ */
+async function _resolveFormChoice(item) {
+    const forms = getForms(item)
+        .map((form, index) => (form ? { ...form, index } : null))
+        .filter(form => form !== null);
+
+    if (forms.length === 0) return null;
+    if (forms.length === 1) return forms[0];
+
+    return promptFormChoice(item, forms);
+}
+
+/**
  * Toggles the actor in or out of Hybrid Form by flipping the matching Active Effects.
  * The effects are the single source of truth for the form, so nothing else needs writing:
  * the button and the Hope/Stress link both read back from them.
+ *
+ * When entering Hybrid Form, the tier item's Forms-tab entries (if any) are resolved first —
+ * see {@link _resolveFormChoice} — which may prompt the player with a picker dialog.
+ *
  * @param {foundry.documents.Actor} actor
  * @returns {Promise<void>}
  */
 export async function toggleHybridForm(actor) {
-    await _applyHybridFormEffects(actor, !isInHybridForm(actor));
+    if (isInHybridForm(actor)) {
+        await _applyHybridFormEffects(actor, null, null);
+        return;
+    }
+
+    const enabled = _getUnlockedHybridFormEffect(actor);
+    if (!enabled) {
+        ui.notifications.warn(`${actor.name} has no Hybrid Form effect to toggle.`);
+        return;
+    }
+
+    const chosenForm = await _resolveFormChoice(enabled.parent);
+    if (chosenForm === undefined) return; // Picker dialog cancelled — nothing has changed yet.
+
+    await _applyHybridFormEffects(actor, enabled, chosenForm);
+    await _sendEnterCostMessage(actor);
+}
+
+/**
+ * Reminds the table that entering Hybrid Form costs a Stress. Only a reminder: the
+ * Stress itself is left for the player to mark, as the feature's text asks.
+ * @param {foundry.documents.Actor} actor
+ * @returns {Promise<void>}
+ */
+async function _sendEnterCostMessage(actor) {
+    await sendStyledChatMessage(actor, {
+        title: 'Hybrid Form',
+        body: `
+            <p><strong>${escapeHtml(actor.name)}</strong> enters Hybrid Form.</p>
+            <p><em>Mark a Stress to enter this form.</em></p>
+        `
+    });
 }
 
 // ── Macro entry point ──────────────────────────────────────────
@@ -502,7 +587,8 @@ export async function HybridForm() {
  * The Stress mark is folded into the incoming `changed` object rather than issued as a
  * follow-up update: that keeps Hope and Stress in a single atomic write and avoids
  * re-entering this hook. `preUpdate*` hooks run only on the client that initiated the
- * update, so the chat message is posted exactly once.
+ * update, so the chat messages are posted exactly once. The same hook also warns when
+ * the update fills the last Stress slot, which ends the form.
  *
  * @param {foundry.documents.Actor} actor - The actor, still holding its pre-update values.
  * @param {object} changed - The differential update data, mutated in place.
@@ -511,6 +597,18 @@ export async function HybridForm() {
 export function onPreUpdateActor(actor, changed) {
     if (actor.type !== 'character' || !isInHybridForm(actor)) return;
 
+    _markBeastWithinStress(actor, changed);
+    _checkStressFull(actor, changed);
+}
+
+/**
+ * "The Beast Within": when the update raises Hope, folds the matching Stress mark into
+ * `changed` and posts the explanation.
+ * @param {foundry.documents.Actor} actor - The actor, still holding its pre-update values.
+ * @param {object} changed - The differential update data, mutated in place.
+ * @returns {void}
+ */
+function _markBeastWithinStress(actor, changed) {
     const newHope = foundry.utils.getProperty(changed, 'system.resources.hope.value');
     if (typeof newHope !== 'number') return;
 
@@ -531,6 +629,33 @@ export function onPreUpdateActor(actor, changed) {
 
     foundry.utils.setProperty(changed, 'system.resources.stress.value', currentStress + marked);
     _sendBeastWithinMessage(actor, gained, marked);
+}
+
+/**
+ * The form lasts "until all your Stress is marked": when this update fills the last
+ * Stress slot, reminds the table that the character must leave Hybrid Form. Runs after
+ * {@link _markBeastWithinStress} so a Hope gain that fills Stress is caught too.
+ * @param {foundry.documents.Actor} actor - The actor, still holding its pre-update values.
+ * @param {object} changed - The differential update data.
+ * @returns {void}
+ */
+function _checkStressFull(actor, changed) {
+    const newStress = foundry.utils.getProperty(changed, 'system.resources.stress.value');
+    if (typeof newStress !== 'number') return;
+
+    const maxStress = foundry.utils.getProperty(changed, 'system.resources.stress.max') ?? actor.system.resources.stress.max;
+    if (!Number.isFinite(maxStress) || maxStress <= 0) return;
+
+    const wasFull = (actor.system.resources.stress.value ?? 0) >= maxStress;
+    if (wasFull || newStress < maxStress) return;
+
+    sendStyledChatMessage(actor, {
+        title: 'Hybrid Form',
+        body: `
+            <p><strong>${escapeHtml(actor.name)}</strong> has marked all their Stress.</p>
+            <p><em>They must leave Hybrid Form.</em></p>
+        `
+    });
 }
 
 /**

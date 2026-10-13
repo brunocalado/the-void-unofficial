@@ -27,3 +27,30 @@ export const HYBRID_FORM_APPEARANCE_FLAG = 'hybridFormAppearance';
  * @type {string}
  */
 export const HYBRID_FORM_TOKEN_SNAPSHOT_FLAG = 'hybridFormTextureSnapshot';
+
+/**
+ * Names of the Active Effects that represent the Hybrid Form: the base form and the two
+ * upgrades that replace it. Used to recognise the effects (see `hybrid-form.js`) and, in turn,
+ * which "feature" items are Hybrid Form tiers (see `hybrid-form-sheet.js`'s automatic
+ * `flags.core.sheetClass` assignment) — shared here so both stay in sync with the same list.
+ * @type {string[]}
+ */
+export const HYBRID_FORM_EFFECT_NAMES = ['Hybrid Form', 'Hybrid Form - Feral', 'Hybrid Form - Apex Hunter'];
+
+/**
+ * Flag key (under this module's scope) storing a Hybrid Form tier item's configured
+ * token appearances: an array of exactly {@link HYBRID_FORM_FORMS_MAX} slots, each
+ * either `null` (empty) or `{img, size, scale}`. Authored via the "Forms" tab this
+ * module adds to the item's sheet.
+ * @type {string}
+ */
+export const HYBRID_FORM_FORMS_FLAG = 'hybridFormForms';
+
+/** @type {number} Number of token-appearance slots offered on the "Forms" tab. */
+export const HYBRID_FORM_FORMS_MAX = 5;
+
+/** @type {number} Default grid size (both width and height) for a newly picked Forms slot. */
+export const HYBRID_FORM_DEFAULT_SIZE = 1;
+
+/** @type {number} Default art scale for a newly picked Forms slot. */
+export const HYBRID_FORM_DEFAULT_SCALE = 1;

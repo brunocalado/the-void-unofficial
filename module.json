@@ -14,6 +14,9 @@
   "styles": [
     {
       "src": "styles/hybrid-form.css"
+    },
+    {
+      "src": "styles/hybrid-form-sheet.css"
     }
   ],
   "relationships": {
@@ -22,7 +25,8 @@
         "id": "daggerheart",
         "type": "system",
         "compatibility": {
-          "minimum": "2.2.7"
+          "minimum": "2.10.11",
+          "verified": "2.10.11"
         }
       }
     ]
