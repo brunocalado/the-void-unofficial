@@ -1,3 +1,10 @@
+# 1.4.0
+
+- requires Daggerheart 2.10.11
+- compendium items updated to the Daggerheart 2.10.11 actions and effects
+- removed content that is no longer part of The Void
+- Hybrid Form items have a new Forms tab: set up to 5 token appearances (image, size and scale); with more than one, the player picks which form to take when transforming
+
 # 1.3.3
 
 https://github.com/brunocalado/the-void-unofficial/issues/10
