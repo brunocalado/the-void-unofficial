@@ -11,7 +11,8 @@ import {
     ORDER_OF_THE_LYCAN_FLAG,
     HYBRID_FORM_APPEARANCE_FLAG,
     HYBRID_FORM_TOKEN_SNAPSHOT_FLAG,
-    HYBRID_FORM_EFFECT_NAMES
+    HYBRID_FORM_EFFECT_NAMES,
+    NICE_SHEETS_ID
 } from './constants.js';
 import { escapeHtml, sendStyledChatMessage, resolveCharacterActor } from './helpers.js';
 import { getForms } from './hybrid-form-forms.js';
@@ -691,6 +692,12 @@ export function onRenderActorSheet(app, element) {
 
     // Remove anything injected on a previous render before deciding whether to rebuild it.
     element.querySelector('.void-hybrid-form-toggle')?.remove();
+    element.querySelector('.void-hybrid-form-aura')?.remove();
+
+    if (element.classList.contains(NICE_SHEETS_ID)) {
+        _decorateNiceSheet(app, actor, element);
+        return;
+    }
 
     const resourceSection = element.querySelector('.character-row .resource-section');
     if (!resourceSection || !isOrderOfTheLycan(actor)) return;
@@ -698,6 +705,29 @@ export function onRenderActorSheet(app, element) {
     // Sits as a sibling of the resource and domain sections rather than inside the Hope
     // track, so it reads as its own control instead of a seventh Hope pip.
     resourceSection.insertAdjacentElement('afterend', _buildTransformButton(actor, app.isEditable ?? actor.isOwner));
+}
+
+/**
+ * The Nice Sheets character sheet has no `.character-row .resource-section`; its Hope track is the
+ * `.nice-hope` pill in `.nice-status-row`. The button goes right after that pill, before the rest
+ * buttons (which push themselves right with `margin-left: auto`). While transformed, an aura layer
+ * is added to `.window-content` — the element Nice Sheets positions its own backdrop and Hope glow
+ * against — so the whole sheet reads as transformed, even collapsed, where the header is hidden.
+ * @param {foundry.applications.api.ApplicationV2} app
+ * @param {foundry.documents.Actor} actor
+ * @param {HTMLElement} element
+ * @returns {void}
+ */
+function _decorateNiceSheet(app, actor, element) {
+    if (!isOrderOfTheLycan(actor)) return;
+
+    element.querySelector('.nice-status-row .nice-hope')
+        ?.insertAdjacentElement('afterend', _buildTransformButton(actor, app.isEditable ?? actor.isOwner));
+
+    if (isInHybridForm(actor)) {
+        element.querySelector('.window-content')
+            ?.insertAdjacentHTML('beforeend', '<div class="void-hybrid-form-aura" inert></div>');
+    }
 }
 
 /**

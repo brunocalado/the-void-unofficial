@@ -1,0 +1,100 @@
+/*!
+ * Void for Daggerheart
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+/*
+ * The Hybrid Form controls dressed for the "Daggerheart: Nice Sheets" character sheet (window class
+ * `dh-nice-sheets`). Its palette tokens (--nice-ink*, --nice-hp*, --nice-shadow, --nice-ease) are
+ * defined on that same root, so they are only read here, inside it. The button copies the shape of
+ * the sheet's round rest buttons, lit in Hit Point red instead of gold: blood rather than Hope.
+ * Nice Sheets' reduced-motion override (`.dh-nice-sheets *`) also stops the animations below.
+ */
+.dh-nice-sheets {
+    --void-nice-blood-lit: radial-gradient(circle at 35% 30%, #ff9a8a, var(--nice-hp) 55%, #4a0010);
+    --void-nice-blood-glow: 0 0 10px rgba(255, 77, 109, 0.55);
+
+    /* Outranks the generic `.the-void-unofficial.void-hybrid-form-toggle` look from hybrid-form.css. */
+    .the-void-unofficial.void-hybrid-form-toggle {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 1px solid rgba(200, 16, 46, 0.55);
+        border-radius: 50%;
+        background: linear-gradient(180deg, var(--nice-ink-3), var(--nice-ink));
+        color: var(--nice-hp-glow);
+        font-size: var(--font-size-13);
+        box-shadow: 0 2px 6px var(--nice-shadow);
+        transition: transform 0.2s var(--nice-ease), background 0.2s var(--nice-ease), color 0.2s var(--nice-ease), box-shadow 0.2s var(--nice-ease);
+
+        i { margin: 0; }
+
+        &:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: transparent;
+            background: var(--void-nice-blood-lit);
+            color: var(--nice-ink);
+            box-shadow: var(--void-nice-blood-glow), 0 4px 8px var(--nice-shadow);
+        }
+
+        &:focus-visible {
+            outline: 1px solid var(--nice-hp-glow);
+            outline-offset: 2px;
+        }
+
+        /* Transformed: the coin stays lit and breathes, like the sheet's lit Tag Team glyph. */
+        &.active,
+        &.active:hover:not(:disabled) {
+            border-color: transparent;
+            background: var(--void-nice-blood-lit);
+            color: #fff1e6;
+            animation: the-void-unofficial-nice-howl 2.5s ease-in-out infinite;
+        }
+
+        &:disabled {
+            cursor: default;
+            opacity: 0.5;
+        }
+    }
+
+    /* The Hope pill takes a red rim while transformed: The Beast Within ties each Hope to Stress. */
+    .nice-status-row:has(> .void-hybrid-form-toggle.active) .nice-hope {
+        border-color: rgba(200, 16, 46, 0.55);
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 10px rgba(200, 16, 46, 0.25);
+    }
+
+    /* Same layer and stacking as Nice Sheets' `.nice-hope-glow`: behind every part, above the leather. */
+    .void-hybrid-form-aura {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 85% 0%, rgba(200, 16, 46, 0.1), transparent 60%);
+        box-shadow: inset 0 0 80px rgba(200, 16, 46, 0.2);
+        animation: the-void-unofficial-nice-aura 4s ease-in-out infinite alternate;
+    }
+
+    /* While transformed, the character art behind the sheet keeps a faint red cast. It reuses the
+       sheet's gold-tinted art layer (the hue turned to red); a Hope gain still flashes it as usual. */
+    .window-content:has(> .void-hybrid-form-aura) .nice-backdrop-hope {
+        opacity: 0.09;
+        filter: sepia(1) saturate(4) hue-rotate(-40deg) brightness(0.9);
+    }
+}
+
+@keyframes the-void-unofficial-nice-howl {
+    0%, 100% { box-shadow: 0 0 4px rgba(255, 77, 109, 0.45), 0 2px 6px rgba(0, 0, 0, 0.55); }
+    50% { box-shadow: 0 0 14px 3px rgba(255, 77, 109, 0.8), 0 2px 6px rgba(0, 0, 0, 0.55); }
+}
+
+@keyframes the-void-unofficial-nice-aura {
+    from { opacity: 0.65; }
+    to { opacity: 1; }
+}

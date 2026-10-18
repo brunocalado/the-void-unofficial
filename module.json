@@ -17,6 +17,9 @@
     },
     {
       "src": "styles/hybrid-form-sheet.css"
+    },
+    {
+      "src": "styles/nice-sheets.css"
     }
   ],
   "relationships": {

@@ -54,3 +54,11 @@ export const HYBRID_FORM_DEFAULT_SIZE = 1;
 
 /** @type {number} Default art scale for a newly picked Forms slot. */
 export const HYBRID_FORM_DEFAULT_SCALE = 1;
+
+/**
+ * Id of the "Daggerheart: Nice Sheets" module. Its character sheet carries this id as a class on
+ * the window and replaces the system's header layout, so the Hybrid Form button needs a different
+ * anchor and look there (see `hybrid-form.js` and `styles/nice-sheets.css`).
+ * @type {string}
+ */
+export const NICE_SHEETS_ID = 'dh-nice-sheets';
