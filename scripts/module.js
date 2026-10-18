@@ -68,7 +68,7 @@ async function registerVoidDomains() {
     if (!homebrewSettings) return;
 
     const domainData = {
-        blood: { id: 'blood', label: 'Blood', src: 'icons/svg/blood.svg', description: 'The Blood domain.' }
+        blood: { id: 'blood', label: 'Blood', src: 'icons/svg/blood.svg', description: 'The Blood domain.', color: '#ad0000' }
     };
 
     // Convert the DataModel instance to a plain object so all nested fields are preserved.
@@ -76,10 +76,18 @@ async function registerVoidDomains() {
     const currentDomains = { ...(plain.domains || {}) };
 
     let hasUpdates = false;
+    let added = false;
     for (const [key, data] of Object.entries(domainData)) {
-        if (!currentDomains[key]) {
+        const current = currentDomains[key];
+        if (!current) {
             console.log(`${MODULE_ID} | Registering missing domain: ${data.label}`);
             currentDomains[key] = data;
+            hasUpdates = added = true;
+        } else if (!current.color || current.color === '#000000') {
+            // Older versions registered the domain without a color, so it took the schema's
+            // '#000000' default — a black medallion on sheets that paint domains in their color
+            // (e.g. Nice Sheets). Only that default is replaced; a color the GM chose is kept.
+            currentDomains[key] = { ...current, color: data.color };
             hasUpdates = true;
         }
     }
@@ -88,7 +96,7 @@ async function registerVoidDomains() {
 
     try {
         await game.settings.set('daggerheart', 'Homebrew', { ...plain, domains: currentDomains });
-        ui.notifications.info(`${MODULE_ID} | Registered the Blood domain in Homebrew Settings.`);
+        if (added) ui.notifications.info(`${MODULE_ID} | Registered the Blood domain in Homebrew Settings.`);
     } catch (err) {
         console.error(`${MODULE_ID} | Failed to update Homebrew settings:`, err);
     }
