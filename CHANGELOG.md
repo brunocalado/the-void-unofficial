@@ -1,3 +1,8 @@
+# 1.5.0
+
+- works with the [Nice Sheets](https://github.com/brunocalado/dh-nice-sheets) character sheet: the Hybrid Form button now shows there, next to Hope, in the sheet's own style; while transformed, the Hope track turns red and a red aura fills the sheet
+- the Blood domain now has a red color instead of black
+
 # 1.4.0
 
 - requires Daggerheart 2.10.11
