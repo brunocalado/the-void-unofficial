@@ -51,8 +51,6 @@
         "range": ""
       }
     },
-    "originItemType": null,
-    "multiclassOrigin": false,
     "attribution": {
       "source": "Void for Daggerheart",
       "page": null,
@@ -64,12 +62,7 @@
       "name": "Crimson Rite",
       "type": "base",
       "system": {
-        "rangeDependence": {
-          "enabled": false,
-          "type": "withinRange",
-          "target": "hostile",
-          "range": "melee"
-        },
+        "rangeDependence": null,
         "changes": [
           {
             "key": "system.bonuses.damage.dice",

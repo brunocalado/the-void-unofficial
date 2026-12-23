@@ -10,7 +10,7 @@
       "artist": ""
     },
     "description": "",
-    "spellcastingTrait": null,
+    "spellcastingTrait": "knowledge",
     "features": [
       {
         "type": "foundation",

@@ -22,7 +22,7 @@
           {
             "trigger": "dualityRoll",
             "triggeringActorType": "self",
-            "command": "if (!roll.withHope) return;\nconst success = roll.options?.roll?.success;\nif (success === false) return;\nif (!actor.appliedEffects.some(e => e.name?.startsWith('Hybrid Form'))) return;\nconst hp = actor.system.resources.hitPoints;\nif (!hp.value) return;\nif (success === undefined) {\n  const ok = await foundry.applications.api.DialogV2.confirm({\n    window: { title: this.item.name },\n    content: '<p>Did the roll succeed?</p>'\n  });\n  if (!ok) return;\n}\nconst d4 = await new Roll('1d4').evaluate();\nawait d4.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: this.item.name });\nif (d4.total <= hp.max - hp.value) return;\nreturn { updates: [{ key: 'hitPoints', value: -1, total: 1, enabled: true }] };"
+            "command": "if (roll.duality !== 'hope') return;\nconst difficulty = roll.options.roll?.difficulty;\nconst numbers = difficulty ? [difficulty] : (roll.options.targets ?? []).map(t => t.actor.system.difficulty || t.actor.system.evasion);\nconst success = roll.isCritical || (numbers.length ? numbers.some(n => roll.total >= n) : undefined);\nif (success === false) return;\nif (!actor.appliedEffects.some(e => e.name?.startsWith('Hybrid Form'))) return;\nconst hp = actor.system.resources.hitPoints;\nif (!hp.value) return;\nif (success === undefined) {\n  const ok = await foundry.applications.api.DialogV2.confirm({\n    window: { title: this.item.name },\n    content: '<p>Did the roll succeed?</p>'\n  });\n  if (!ok) return;\n}\nconst d4 = await new Roll('1d4').evaluate();\nawait d4.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: this.item.name });\nif (d4.total <= hp.max - hp.value) return;\nreturn { updates: [{ key: 'hitPoints', value: -1, total: 1, enabled: true }] };"
           }
         ],
         "areas": [],
@@ -90,8 +90,6 @@
         "range": ""
       }
     },
-    "originItemType": null,
-    "multiclassOrigin": false,
     "attribution": {
       "source": "Void for Daggerheart",
       "page": null,

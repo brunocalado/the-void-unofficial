@@ -39,7 +39,7 @@
             },
             "applyTo": "hitPoints",
             "type": [
-              "physical"
+              "magical"
             ],
             "base": false,
             "resultBased": false,
@@ -73,9 +73,7 @@
       "page": null,
       "artist": ""
     },
-    "resource": null,
-    "originItemType": null,
-    "multiclassOrigin": false
+    "resource": null
   },
   "img": "icons/magic/symbols/star-solid-gold.webp",
   "folder": "oOu8f3pMHmPxNaHm",

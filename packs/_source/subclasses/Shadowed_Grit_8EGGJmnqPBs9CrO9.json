@@ -22,7 +22,7 @@
           {
             "trigger": "dualityRoll",
             "triggeringActorType": "self",
-            "command": "if (!roll.withFear) return;\nconst success = roll.options?.roll?.success;\nif (success === false) return;\nconst { hope, stress } = actor.system.resources;\nif (hope.value < 1 || stress.value < 1) return;\nconst question = success === undefined ? 'If the roll succeeded, spend a Hope to clear a Stress?' : 'Spend a Hope to clear a Stress?';\nconst ok = await foundry.applications.api.DialogV2.confirm({\n  window: { title: this.item.name },\n  content: `<p>${question}</p>`\n});\nif (!ok) return;\nreturn { updates: [{ key: 'hope', value: -1, total: 1, enabled: true }, { key: 'stress', value: -1, total: 1, enabled: true }] };"
+            "command": "if (!roll.withFear || roll.options.actionType !== 'action') return;\nconst difficulty = roll.options.roll?.difficulty;\nconst numbers = difficulty ? [difficulty] : (roll.options.targets ?? []).map(t => t.actor.system.difficulty || t.actor.system.evasion);\nconst success = roll.isCritical || (numbers.length ? numbers.some(n => roll.total >= n) : undefined);\nif (success === false) return;\nconst { hope, stress } = actor.system.resources;\nif (hope.value < 1 || stress.value < 1) return;\nconst question = success === undefined ? 'If the roll succeeded, spend a Hope to clear a Stress?' : 'Spend a Hope to clear a Stress?';\nconst ok = await foundry.applications.api.DialogV2.confirm({\n  window: { title: this.item.name },\n  content: `<p>${question}</p>`\n});\nif (!ok) return;\nreturn { updates: [{ key: 'hope', value: -1, total: 1, enabled: true }, { key: 'stress', value: -1, total: 1, enabled: true }] };"
           }
         ],
         "areas": [],
@@ -97,8 +97,6 @@
         "range": ""
       }
     },
-    "originItemType": null,
-    "multiclassOrigin": false,
     "attribution": {
       "source": "Void for Daggerheart",
       "page": null,

@@ -19,7 +19,6 @@
             "scalable": false,
             "key": "hitPoints",
             "value": 1,
-            "keyIsID": false,
             "step": null,
             "consumeOnSuccess": false
           }
@@ -45,8 +44,6 @@
         "range": ""
       }
     },
-    "originItemType": null,
-    "multiclassOrigin": false,
     "attribution": {
       "source": "Void for Daggerheart",
       "page": null,
