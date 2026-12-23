@@ -1,6 +1,7 @@
 # Unreleased
 
 - [Breaking][Changed] Requires Daggerheart 2.14.1.
+- [Breaking][Changed] The first time a GM opens the world, the changed Blood Hunter and Summoner features, and Power Through Pain, on every character are replaced with the new versions. Edits made to those features are lost; edits to other items are not.
 - [Changed] Hybrid Form is a single effect. Feral Empowerment and Apex Hunter raise its die by themselves.
 - [Changed] Hopeful Strike and Deathly Warrior are options in the attack's damage dialog instead of separate damage buttons.
 - [Added] The summoning circles of Theurgy and Necromancy count their Entities on the sheet.

@@ -37,7 +37,7 @@ const TOKEN_IMAGE_MARKER = /Set Token Image with\s*\{\{\{(.+?)\}\}\}/i;
 const APPEARANCE_CHANGE_PRIORITY = 50;
 
 /** @type {string} Fixed art scale applied to the token while in Hybrid Form; the grid footprint itself never changes. */
-const APPEARANCE_IMAGE_SCALE = 1.5;
+export const APPEARANCE_IMAGE_SCALE = 1.5;
 
 /**
  * Icon shown on the Hybrid Form appearance effect itself (Effects tab / status icon) —
@@ -125,7 +125,7 @@ function _getAppearanceEffect(actor) {
  * @param {string|null|undefined} description - The item's `system.description` HTML.
  * @returns {string|null} The declared path, or null if the marker is missing.
  */
-function _extractTokenImagePath(description) {
+export function extractTokenImagePath(description) {
     return TOKEN_IMAGE_MARKER.exec(description ?? '')?.[1]?.trim() || null;
 }
 
@@ -144,7 +144,7 @@ function _extractTokenImagePath(description) {
  * @param {string} path
  * @returns {boolean}
  */
-function _isValidTokenTexturePath(path) {
+export function isValidTokenTexturePath(path) {
     // DataField#validate resolves to `undefined` on success and a DataModelValidationFailure
     // instance on failure — never `null` — so the comparison must be against `undefined`.
     return foundry.documents.TokenDocument.schema.getField('texture.src').validate(path) === undefined;
@@ -217,7 +217,7 @@ function _getLiveDependentTokens(actor) {
  *
  * @param {foundry.documents.Actor} actor
  * @param {string} imagePath - Token image path, already validated by the caller
- *   (see {@link _isValidTokenTexturePath} and {@link _applyHybridFormAppearance}).
+ *   (see {@link isValidTokenTexturePath} and {@link _applyHybridFormAppearance}).
  * @param {{size?: number, scale?: number}} [options]
  * @param {number} [options.size=1] - Grid footprint (both width and height) while transformed.
  * @param {number} [options.scale=APPEARANCE_IMAGE_SCALE] - Art scale while transformed.
@@ -346,7 +346,7 @@ async function _applyHybridFormAppearance(actor, enabledEffect, chosenForm) {
         // No Forms-tab entries configured for this item: fall back to the legacy
         // description-marker appearance, unchanged from before the Forms tab existed.
         const itemName = enabledEffect.parent?.name ?? enabledEffect.name;
-        const requestedImagePath = _extractTokenImagePath(enabledEffect.parent?.system?.description);
+        const requestedImagePath = extractTokenImagePath(enabledEffect.parent?.system?.description);
 
         imagePath = APPEARANCE_EFFECT_ICON;
         size = 1;
@@ -356,7 +356,7 @@ async function _applyHybridFormAppearance(actor, enabledEffect, chosenForm) {
             ui.notifications.info(
                 `"${itemName}" has no "Set Token Image with {{{path}}}" marker in its description; using the default wolf art instead.`
             );
-        } else if (!_isValidTokenTexturePath(requestedImagePath)) {
+        } else if (!isValidTokenTexturePath(requestedImagePath)) {
             ui.notifications.info(
                 `"${itemName}" has an invalid Set Token Image path ("${requestedImagePath}"); using the default wolf art instead.`
             );

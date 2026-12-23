@@ -62,6 +62,20 @@ export const HYBRID_FORM_DEFAULT_SIZE = 1;
 export const HYBRID_FORM_DEFAULT_SCALE = 1;
 
 /**
+ * The id Foundry gives the sheet that adds the "Forms" tab: the `${scope}.${ClassName}` convention
+ * of `Items.registerSheet`, confirmed live against a running v14 client.
+ * @type {string}
+ */
+export const VOID_FEATURE_SHEET_ID = `${MODULE_ID}.VoidFeatureSheet`;
+
+/**
+ * Hidden world setting recording that the characters of this world already got the features that
+ * changed with Daggerheart 2.14.1 (see `refresh-characters.js`).
+ * @type {string}
+ */
+export const CHARACTERS_REFRESHED_SETTING = 'charactersRefreshed';
+
+/**
  * Id of the "Daggerheart: Nice Sheets" module. Its character sheet carries this id as a class on
  * the window and replaces the system's header layout, so the Hybrid Form button needs a different
  * anchor and look there (see `hybrid-form.js` and `styles/nice-sheets.css`).

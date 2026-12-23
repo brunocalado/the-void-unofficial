@@ -7,7 +7,7 @@
  */
 
 import * as VoidFeatures from './features.js';
-import { MODULE_ID } from './constants.js';
+import { MODULE_ID, CHARACTERS_REFRESHED_SETTING } from './constants.js';
 import { onRenderActorSheet as onRenderHybridForm, onPreUpdateActor } from './hybrid-form.js';
 import {
     registerVoidFeatureSheet,
@@ -15,6 +15,7 @@ import {
     ensureVoidFeatureSheetsOnActor,
     ensureVoidFeatureSheetsInWorld
 } from './hybrid-form-sheet.js';
+import { refreshCharacters } from './refresh-characters.js';
 
 console.log(`${MODULE_ID} | Module JS Loaded`);
 
@@ -23,6 +24,13 @@ Hooks.once('init', () => {
 
     window.Void = window.Void || {};
     Object.assign(window.Void, VoidFeatures);
+
+    game.settings.register(MODULE_ID, CHARACTERS_REFRESHED_SETTING, {
+        scope: 'world',
+        config: false,
+        type: Boolean,
+        default: false
+    });
 
     registerVoidFeatureSheet();
 
@@ -54,6 +62,8 @@ Hooks.on('createActor', actor => {
 Hooks.once('ready', async () => {
     if (!game.user.isActiveGM) return;
     await registerVoidDomains();
+    // Before the sheets: a refreshed item is what tells a Hybrid Form item apart.
+    await refreshCharacters();
     await ensureVoidFeatureSheetsInWorld();
 });
 

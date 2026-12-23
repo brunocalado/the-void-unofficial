@@ -6,20 +6,17 @@
  * it under the terms of the GNU General Public License version 3.
  */
 
-import { MODULE_ID, HYBRID_FORM_DEFAULT_SIZE, HYBRID_FORM_DEFAULT_SCALE } from './constants.js';
+import {
+    MODULE_ID,
+    HYBRID_FORM_DEFAULT_SIZE,
+    HYBRID_FORM_DEFAULT_SCALE,
+    VOID_FEATURE_SHEET_ID
+} from './constants.js';
 import { isHybridFormEffect } from './helpers.js';
 import { getForms, setForm, clearForm } from './hybrid-form-forms.js';
 
 /** @type {string} Template for the "Forms" tab this module adds to the feature sheet. */
 const FORMS_TAB_TEMPLATE = `modules/${MODULE_ID}/templates/hybrid-form-forms-tab.hbs`;
-
-/**
- * The per-document sheet override id {@link registerVoidFeatureSheet} registers `VoidFeatureSheet`
- * under — Foundry's own `${scope}.${ClassName}` convention for `Items.registerSheet`, confirmed
- * live against a running v14 client.
- * @type {string}
- */
-const VOID_FEATURE_SHEET_ID = `${MODULE_ID}.VoidFeatureSheet`;
 
 /**
  * Whether an item is a Hybrid Form item that does not use {@link VoidFeatureSheet} yet.
