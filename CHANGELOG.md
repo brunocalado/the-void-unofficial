@@ -2,11 +2,13 @@
 
 - [Breaking][Changed] Requires Daggerheart 2.14.1.
 - [Changed] Hybrid Form is a single effect. Feral Empowerment and Apex Hunter raise its die by themselves.
+- [Changed] Hopeful Strike and Deathly Warrior are options in the attack's damage dialog instead of separate damage buttons.
 - [Fixed] Hybrid Form uses the 1d6 of Feral Empowerment and the 1d8 of Apex Hunter once they are unlocked.
 - [Fixed] Regeneration and Shadowed Grit work on attacks with a target, and Regeneration on critical successes.
 - [Fixed] Shadowed Grit no longer triggers on reaction rolls.
 - [Fixed] Power Through Pain can spend its tokens.
 - [Fixed] Divine Commander deals magic damage.
+- [Fixed] Crimson Rite's extra dice are magic damage.
 - [Fixed] Theurgy uses Knowledge as its Spellcast trait.
 - [Fixed] With two GMs connected, only one of them registers the Blood domain and sets up the Hybrid Form items.
 

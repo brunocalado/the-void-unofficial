@@ -4,70 +4,7 @@
   "system": {
     "featureForm": "passive",
     "description": "When you succeed with Hope on an attack roll, you can command one Angel to deal an extra [[/r 1d10]] magic damage to the target. The Angel then disappears.",
-    "actions": {
-      "lok3cU43VKO1G2a9": {
-        "type": "damage",
-        "_id": "lok3cU43VKO1G2a9",
-        "systemPath": "actions",
-        "baseAction": false,
-        "description": "",
-        "chatDisplay": true,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "actionType": "action",
-        "triggers": [],
-        "areas": [],
-        "cost": [],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "damage": {
-          "main": {
-            "value": {
-              "custom": {
-                "enabled": true,
-                "formula": "1d10"
-              },
-              "multiplier": "flat",
-              "flatMultiplier": 1,
-              "dice": "d6",
-              "bonus": null
-            },
-            "applyTo": "hitPoints",
-            "type": [
-              "magical"
-            ],
-            "base": false,
-            "resultBased": false,
-            "valueAlt": {
-              "multiplier": "flat",
-              "flatMultiplier": 1,
-              "dice": "d6",
-              "bonus": null,
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              }
-            },
-            "includeBase": false,
-            "direct": false,
-            "groupAttack": null
-          },
-          "resources": {}
-        },
-        "target": {
-          "type": "any",
-          "amount": null
-        },
-        "effects": [],
-        "name": "Damage (1d10)",
-        "range": ""
-      }
-    },
+    "actions": {},
     "attribution": {
       "source": "Void for Daggerheart",
       "page": null,
@@ -78,7 +15,81 @@
   "img": "icons/magic/symbols/star-solid-gold.webp",
   "folder": "pYDZVBaUnk460QCK",
   "_id": "zc1Gfhp0041tWVtS",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Hopeful Strike",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "type": "bonus",
+            "phase": "initial",
+            "identifier": "hopeful-strike",
+            "priority": 20,
+            "affects": "damage",
+            "damageType": "magical",
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": "1",
+              "dice": "d10",
+              "bonus": "0"
+            }
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "duality",
+            "dualityType": "hope"
+          }
+        ]
+      },
+      "_id": "qrUaMWYs6oPdNpwA",
+      "img": "icons/magic/symbols/star-solid-gold.webp",
+      "disabled": true,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "daggerheart",
+        "systemVersion": "2.14.1",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!zc1Gfhp0041tWVtS.qrUaMWYs6oPdNpwA"
+    }
+  ],
   "ownership": {
     "default": 0,
     "GDXePEMsAu5yRTkz": 3

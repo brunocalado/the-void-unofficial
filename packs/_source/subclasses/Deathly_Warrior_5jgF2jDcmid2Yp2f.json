@@ -4,70 +4,7 @@
   "system": {
     "featureForm": "passive",
     "description": "When you succeed on an attack roll with Hope, you can instead succeed with Fear, causing your Death Knight to rush your target, add [[/r 2d12]] to the attack's damage, and then return to you.",
-    "actions": {
-      "YB3tXpzB5VP2KuQc": {
-        "type": "damage",
-        "_id": "YB3tXpzB5VP2KuQc",
-        "systemPath": "actions",
-        "baseAction": false,
-        "description": "",
-        "chatDisplay": true,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "actionType": "action",
-        "triggers": [],
-        "areas": [],
-        "cost": [],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "damage": {
-          "main": {
-            "value": {
-              "custom": {
-                "enabled": true,
-                "formula": "2d12"
-              },
-              "multiplier": "flat",
-              "flatMultiplier": 1,
-              "dice": "d6",
-              "bonus": null
-            },
-            "applyTo": "hitPoints",
-            "type": [
-              "physical"
-            ],
-            "base": false,
-            "resultBased": false,
-            "valueAlt": {
-              "multiplier": "flat",
-              "flatMultiplier": 1,
-              "dice": "d6",
-              "bonus": null,
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              }
-            },
-            "includeBase": false,
-            "direct": false,
-            "groupAttack": null
-          },
-          "resources": {}
-        },
-        "target": {
-          "type": "any",
-          "amount": null
-        },
-        "effects": [],
-        "name": "Damage (2d12)",
-        "range": ""
-      }
-    },
+    "actions": {},
     "attribution": {
       "source": "Void for Daggerheart",
       "page": null,
@@ -78,7 +15,81 @@
   "img": "icons/magic/symbols/star-solid-gold.webp",
   "folder": "Jk2xNMbkSojGMf7f",
   "_id": "5jgF2jDcmid2Yp2f",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Deathly Warrior",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "type": "bonus",
+            "phase": "initial",
+            "identifier": "deathly-warrior",
+            "priority": 20,
+            "affects": "damage",
+            "damageType": null,
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": "2",
+              "dice": "d12",
+              "bonus": "0"
+            }
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "duality",
+            "dualityType": "hope"
+          }
+        ]
+      },
+      "_id": "50QDpfUaGJgUWD2K",
+      "img": "icons/magic/symbols/star-solid-gold.webp",
+      "disabled": true,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "daggerheart",
+        "systemVersion": "2.14.1",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!5jgF2jDcmid2Yp2f.50QDpfUaGJgUWD2K"
+    }
+  ],
   "ownership": {
     "default": 0,
     "GDXePEMsAu5yRTkz": 3

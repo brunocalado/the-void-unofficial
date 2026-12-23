@@ -4,70 +4,7 @@
   "system": {
     "featureForm": "passive",
     "description": "While you have any Archangels summoned, the extra damage of your Hopeful Strike is [[/r 1d12]] instead of [[/r 1d10]].",
-    "actions": {
-      "ZFDsveJrmAZoWd6p": {
-        "type": "damage",
-        "_id": "ZFDsveJrmAZoWd6p",
-        "systemPath": "actions",
-        "baseAction": false,
-        "description": "",
-        "chatDisplay": true,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "actionType": "action",
-        "triggers": [],
-        "areas": [],
-        "cost": [],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "damage": {
-          "main": {
-            "value": {
-              "custom": {
-                "enabled": true,
-                "formula": "1d12"
-              },
-              "multiplier": "flat",
-              "flatMultiplier": 1,
-              "dice": "d6",
-              "bonus": null
-            },
-            "applyTo": "hitPoints",
-            "type": [
-              "magical"
-            ],
-            "base": false,
-            "resultBased": false,
-            "valueAlt": {
-              "multiplier": "flat",
-              "flatMultiplier": 1,
-              "dice": "d6",
-              "bonus": null,
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              }
-            },
-            "includeBase": false,
-            "direct": false,
-            "groupAttack": null
-          },
-          "resources": {}
-        },
-        "target": {
-          "type": "any",
-          "amount": null
-        },
-        "effects": [],
-        "name": "Damage (1d12)",
-        "range": ""
-      }
-    },
+    "actions": {},
     "attribution": {
       "source": "Void for Daggerheart",
       "page": null,

@@ -65,11 +65,18 @@
         "rangeDependence": null,
         "changes": [
           {
-            "key": "system.bonuses.damage.dice",
-            "type": "add",
-            "value": "(@tier)d4",
-            "priority": null,
-            "phase": "initial"
+            "type": "bonus",
+            "phase": "initial",
+            "identifier": "crimson-rite",
+            "priority": 20,
+            "affects": "damage",
+            "damageType": "magical",
+            "value": {
+              "multiplier": "tier",
+              "flatMultiplier": "0",
+              "dice": "d4",
+              "bonus": "0"
+            }
           }
         ],
         "duration": {
