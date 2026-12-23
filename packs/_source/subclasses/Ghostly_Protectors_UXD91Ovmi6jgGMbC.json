@@ -35,11 +35,19 @@
         },
         "rangeDependence": null,
         "stacking": null,
-        "targetDispositions": []
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "dataCompare",
+            "key": "system.rules.variables.ghosts",
+            "comparator": "greaterEquals",
+            "value": "1"
+          }
+        ]
       },
-      "_id": "l6TkIhGRKuaXfXnu",
+      "_id": "wejWr5F5pIROn8Zk",
       "img": "icons/magic/life/heart-cross-blue.webp",
-      "disabled": true,
+      "disabled": false,
       "start": {
         "time": 0,
         "combat": null,
@@ -74,7 +82,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "_key": "!items.effects!UXD91Ovmi6jgGMbC.l6TkIhGRKuaXfXnu"
+      "_key": "!items.effects!UXD91Ovmi6jgGMbC.wejWr5F5pIROn8Zk"
     }
   ],
   "ownership": {

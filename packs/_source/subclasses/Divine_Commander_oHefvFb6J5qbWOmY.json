@@ -15,7 +15,80 @@
   "img": "icons/magic/symbols/star-solid-gold.webp",
   "folder": "oOu8f3pMHmPxNaHm",
   "_id": "oHefvFb6J5qbWOmY",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Divine Commander",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "type": "bonusAdjustment",
+            "phase": "initial",
+            "identifier": "hopeful-strike",
+            "priority": null,
+            "change": {
+              "type": "dice",
+              "mode": "upgrade",
+              "value": "d12"
+            }
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "dataCompare",
+            "key": "system.rules.variables.archangels",
+            "comparator": "greaterEquals",
+            "value": "1"
+          }
+        ]
+      },
+      "_id": "B55XgKYKzb2LW745",
+      "img": "icons/magic/symbols/star-solid-gold.webp",
+      "disabled": false,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "daggerheart",
+        "systemVersion": "2.14.1",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!oHefvFb6J5qbWOmY.B55XgKYKzb2LW745"
+    }
+  ],
   "ownership": {
     "default": 0,
     "GDXePEMsAu5yRTkz": 3

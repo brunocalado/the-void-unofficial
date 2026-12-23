@@ -3,6 +3,8 @@
 - [Breaking][Changed] Requires Daggerheart 2.14.1.
 - [Changed] Hybrid Form is a single effect. Feral Empowerment and Apex Hunter raise its die by themselves.
 - [Changed] Hopeful Strike and Deathly Warrior are options in the attack's damage dialog instead of separate damage buttons.
+- [Added] The summoning circles of Theurgy and Necromancy count their Entities on the sheet.
+- [Changed] Ghostly Protectors, Divine Commander and Hunger of the Grave follow those counts by themselves.
 - [Fixed] Hybrid Form uses the 1d6 of Feral Empowerment and the 1d8 of Apex Hunter once they are unlocked.
 - [Fixed] Regeneration and Shadowed Grit work on attacks with a target, and Regeneration on critical successes.
 - [Fixed] Shadowed Grit no longer triggers on reaction rolls.

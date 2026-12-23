@@ -9,8 +9,23 @@
       "page": null,
       "artist": ""
     },
-    "resource": null,
-    "actions": {}
+    "resource": {
+      "type": "simple",
+      "value": 0,
+      "max": "@system.levelData.level.current",
+      "icon": "",
+      "recovery": null,
+      "progression": "increasing",
+      "diceStates": {},
+      "dieFaces": "d4"
+    },
+    "actions": {},
+    "variables": [
+      {
+        "key": "ghosts",
+        "initialValue": "@item.resource.value"
+      }
+    ]
   },
   "img": "icons/magic/symbols/star-solid-gold.webp",
   "folder": "oOu8f3pMHmPxNaHm",

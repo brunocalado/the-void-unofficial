@@ -9,7 +9,16 @@
       "page": null,
       "artist": ""
     },
-    "resource": null,
+    "resource": {
+      "type": "simple",
+      "value": 0,
+      "max": "@system.levelData.level.current",
+      "icon": "",
+      "recovery": null,
+      "progression": "increasing",
+      "diceStates": {},
+      "dieFaces": "d4"
+    },
     "actions": {}
   },
   "img": "icons/magic/symbols/star-solid-gold.webp",

@@ -42,7 +42,7 @@
               "bonus": null,
               "custom": {
                 "enabled": true,
-                "formula": "5"
+                "formula": "5 * @system.rules.variables.shamblingCorpses"
               }
             },
             "valueAlt": {
