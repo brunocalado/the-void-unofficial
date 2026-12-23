@@ -1,4 +1,4 @@
-# Unreleased
+# 1.6.0
 
 - [Breaking][Changed] Requires Daggerheart 2.14.1.
 - [Breaking][Changed] The first time a GM opens the world, the 16 changed features (Blood Hunter, Summoner and Power Through Pain) on every character are replaced with the new versions. Edits made to those features are lost; edits to other items are not.
