@@ -130,30 +130,12 @@ export function registerVoidFeatureSheet() {
             return context;
         }
 
-        /**
-         * `_onFirstRender` is the only point where core applies the active-tab CSS class; any
-         * *other* render regenerates every part's HTML from scratch with no `.active` class
-         * baked in (confirmed live: nothing in `_syncPartState` restores it), which blanks the
-         * *entire* tab content area — not just this tab — until the player clicks a tab
-         * themselves and `changeTab`'s own DOM-class toggle fixes it back up.
-         *
-         * This isn't only a risk from this module's own `render()` calls (image pick/clear):
-         * Foundry re-renders every open sheet on the underlying document automatically on
-         * *any* update to it — including a plain `item.setFlag()` from the Size/Scale inputs'
-         * `change` handler below — so the fix belongs here, in `_onRender`, which fires
-         * regardless of what triggered the render, rather than patched onto individual action
-         * handlers.
-         * @inheritdoc
-         */
+        /** @inheritdoc */
         async _onRender(context, options) {
             await super._onRender(context, options);
             this.element
                 .querySelectorAll('.void-hybrid-form-slot [data-void-field]')
                 .forEach(input => input.addEventListener('change', event => this.#onFieldChange(event)));
-
-            if (this.tabGroups.primary) {
-                this.changeTab(this.tabGroups.primary, 'primary', { force: true, updatePosition: false });
-            }
         }
 
         /**
