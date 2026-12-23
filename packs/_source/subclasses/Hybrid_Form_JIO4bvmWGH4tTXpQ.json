@@ -4,7 +4,7 @@
   "type": "feature",
   "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
   "system": {
-    "description": "<p>You can take on a lupine Hybrid Form.</p><p>Mark a Stress to enter that form until all your Stress is marked or the scene ends. While in the form, you gain a [[/r 1d4]] bonus to your action and damage rolls.</p><p>Set Token Image with {{{path}}}</p>",
+    "description": "<p>You can take on a lupine Hybrid Form.</p><p>Mark a Stress to enter that form until all your Stress is marked or the scene ends. While in the form, you gain a [[/r 1d4]] bonus to your action and damage rolls.</p>",
     "resource": null,
     "actions": {
       "KMBWNiJazNa0ahIq": {

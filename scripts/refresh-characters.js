@@ -15,7 +15,6 @@ import {
     VOID_FEATURE_SHEET_ID
 } from './constants.js';
 import { isHybridFormEffect } from './helpers.js';
-import { APPEARANCE_IMAGE_SCALE, extractTokenImagePath, isValidTokenTexturePath } from './hybrid-form.js';
 import { getForms } from './hybrid-form-forms.js';
 
 const HYBRID_FORM = 'JIO4bvmWGH4tTXpQ';
@@ -56,6 +55,16 @@ const CHANGED_ENTRIES = new Set([
 const OLD_FORM_EFFECTS = ['Bs30remPTCTrXfUM', 'YyJLc4bZq06aTe6r'];
 
 /**
+ * Text that used to declare the token image inside the description, before the Forms tab existed,
+ * e.g. `Set Token Image with {{{worlds/my-world/wolf.webp}}}`. The tokens it drew had 1.5x art.
+ * @type {RegExp}
+ */
+const TOKEN_IMAGE_MARKER = /Set Token Image with\s*\{\{\{(.+?)\}\}\}/i;
+
+/** @type {number} */
+const TOKEN_IMAGE_MARKER_SCALE = 1.5;
+
+/**
  * The compendium id an item was copied from, or null when it is not from this module.
  * @param {foundry.documents.Item} item
  * @returns {string|null}
@@ -75,9 +84,11 @@ function _declaredForms(item) {
     const saved = getForms(item).filter(Boolean);
     if (saved.length) return saved;
 
-    const path = extractTokenImagePath(item.system.description);
-    if (!path || !isValidTokenTexturePath(path)) return [];
-    return [{ img: path, size: HYBRID_FORM_DEFAULT_SIZE, scale: APPEARANCE_IMAGE_SCALE }];
+    const img = TOKEN_IMAGE_MARKER.exec(item.system.description ?? '')?.[1].trim();
+    // The compendium shipped the literal `{{{path}}}`, which is not an image. `validate` returns
+    // undefined for a valid value and a failure object, never null, for an invalid one.
+    const isImage = img && foundry.documents.TokenDocument.schema.getField('texture.src').validate(img) === undefined;
+    return isImage ? [{ img, size: HYBRID_FORM_DEFAULT_SIZE, scale: TOKEN_IMAGE_MARKER_SCALE }] : [];
 }
 
 /**

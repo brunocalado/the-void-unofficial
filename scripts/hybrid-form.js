@@ -21,14 +21,6 @@ import { promptFormChoice } from './hybrid-form-dialog.js';
 const WOLF_ICON_CLASS = 'fa-brands fa-wolf-pack-battalion';
 
 /**
- * Marker authors write into a Hybrid Form item's description to declare the token
- * image, e.g. `Set Token Image with {{{modules/the-void-unofficial/tokens/wolf.webp}}}`.
- * Keeping the image out of code lets it change just by editing the item's description.
- * @type {RegExp}
- */
-const TOKEN_IMAGE_MARKER = /Set Token Image with\s*\{\{\{(.+?)\}\}\}/i;
-
-/**
  * Priority given to every `token.*` Active Effect change this module writes.
  * Matches the core default priority of the `override` change type; kept explicit
  * so the change sort in `TokenDocument#applyActiveEffects` is always well-defined.
@@ -37,14 +29,13 @@ const TOKEN_IMAGE_MARKER = /Set Token Image with\s*\{\{\{(.+?)\}\}\}/i;
 const APPEARANCE_CHANGE_PRIORITY = 50;
 
 /** @type {string} Fixed art scale applied to the token while in Hybrid Form; the grid footprint itself never changes. */
-export const APPEARANCE_IMAGE_SCALE = 1.5;
+const APPEARANCE_IMAGE_SCALE = 1.5;
 
 /**
  * Icon shown on the Hybrid Form appearance effect itself (Effects tab / status icon) —
- * always this, regardless of the form's token image. Doubles as the fallback token
- * texture (see {@link _applyHybridFormAppearance}) when the item has no
- * `Set Token Image with {{{path}}}` marker, or the marker's path is invalid: it's a
- * core Foundry icon, so it's guaranteed to exist without the module shipping its own art.
+ * always this, regardless of the form's token image. Doubles as the token texture (see
+ * {@link _applyHybridFormAppearance}) when no form is set: it's a core Foundry icon, so it's
+ * guaranteed to exist without the module shipping its own art.
  * @type {string}
  */
 const APPEARANCE_EFFECT_ICON = 'icons/creatures/mammals/wolf-shadow-black.webp';
@@ -120,37 +111,6 @@ function _getAppearanceEffect(actor) {
 }
 
 /**
- * Reads the token image path out of a Hybrid Form item's description, looking
- * for the `Set Token Image with {{{path}}}` marker (see {@link TOKEN_IMAGE_MARKER}).
- * @param {string|null|undefined} description - The item's `system.description` HTML.
- * @returns {string|null} The declared path, or null if the marker is missing.
- */
-export function extractTokenImagePath(description) {
-    return TOKEN_IMAGE_MARKER.exec(description ?? '')?.[1]?.trim() || null;
-}
-
-/**
- * Whether `path` would pass the `TokenDocument` schema's own `texture.src` validation
- * (file extension, wildcard support, etc.) — reusing the live field's `validate()`
- * rather than reimplementing Foundry's extension rules.
- *
- * Checked proactively, before ever handing the path to `updateDocuments`: confirmed
- * live (v14.367) that a per-document schema validation failure does not reject the
- * `updateDocuments` promise — Foundry logs the error and notifies the user
- * internally, then silently drops that document from the batch and resolves
- * normally. A try/catch around the update would therefore never run; the only way
- * to catch a bad path (e.g. the shipped item's `{{{path}}}` marker left unedited)
- * is to check it before the call.
- * @param {string} path
- * @returns {boolean}
- */
-export function isValidTokenTexturePath(path) {
-    // DataField#validate resolves to `undefined` on success and a DataModelValidationFailure
-    // instance on failure — never `null` — so the comparison must be against `undefined`.
-    return foundry.documents.TokenDocument.schema.getField('texture.src').validate(path) === undefined;
-}
-
-/**
  * Builds the Active Effect `changes` that override the token's light.
  *
  * Every key is prefixed `token.` — a native v14 Active Effect feature, independent
@@ -216,8 +176,7 @@ function _getLiveDependentTokens(actor) {
  * flipped token on every transform.
  *
  * @param {foundry.documents.Actor} actor
- * @param {string} imagePath - Token image path, already validated by the caller
- *   (see {@link isValidTokenTexturePath} and {@link _applyHybridFormAppearance}).
+ * @param {string} imagePath - Token image path.
  * @param {{size?: number, scale?: number}} [options]
  * @param {number} [options.size=1] - Grid footprint (both width and height) while transformed.
  * @param {number} [options.scale=APPEARANCE_IMAGE_SCALE] - Art scale while transformed.
@@ -309,20 +268,15 @@ async function _revertTokenTexture(actor) {
  * light once the override is gone, so — unlike the texture — no snapshot is
  * needed for it.
  *
- * When the item has no Forms-tab entries configured, `chosenForm` is `null` and this
- * falls back to the legacy description-marker behaviour: the token image always falls back
- * to {@link APPEARANCE_EFFECT_ICON} — both when the item has no `Set Token Image with
- * {{{path}}}` marker at all, and when the marker's path is set but rejected by the
- * TokenDocument schema (e.g. the shipped compendium item still has the literal `{{{path}}}`
- * placeholder, never replaced with real art). Either way Hybrid Form still visibly does
- * something instead of throwing or silently no-opping.
+ * With no form set on the item, `chosenForm` is `null` and the token takes
+ * {@link APPEARANCE_EFFECT_ICON}, so the change is still visible on the canvas.
  *
  * @param {foundry.documents.Actor} actor
  * @param {foundry.documents.ActiveEffect|null} enabledEffect - The
  *   Hybrid Form effect just enabled, or null when reverting to human form.
  * @param {{img: string, size: number, scale: number}|null} chosenForm - The Forms-tab entry
- *   the player picked (see {@link _resolveFormChoice}), or `null` to fall back to the legacy
- *   description-marker appearance. Ignored when `enabledEffect` is `null`.
+ *   the player picked (see {@link _resolveFormChoice}), or `null` for the default wolf art.
+ *   Ignored when `enabledEffect` is `null`.
  * @returns {Promise<void>}
  */
 async function _applyHybridFormAppearance(actor, enabledEffect, chosenForm) {
@@ -334,38 +288,8 @@ async function _applyHybridFormAppearance(actor, enabledEffect, chosenForm) {
         return;
     }
 
-    let imagePath;
-    let size;
-    let scale;
-
-    if (chosenForm) {
-        imagePath = chosenForm.img;
-        size = chosenForm.size;
-        scale = chosenForm.scale;
-    } else {
-        // No Forms-tab entries configured for this item: fall back to the legacy
-        // description-marker appearance, unchanged from before the Forms tab existed.
-        const itemName = enabledEffect.parent?.name ?? enabledEffect.name;
-        const requestedImagePath = extractTokenImagePath(enabledEffect.parent?.system?.description);
-
-        imagePath = APPEARANCE_EFFECT_ICON;
-        size = 1;
-        scale = APPEARANCE_IMAGE_SCALE;
-
-        if (!requestedImagePath) {
-            ui.notifications.info(
-                `"${itemName}" has no "Set Token Image with {{{path}}}" marker in its description; using the default wolf art instead.`
-            );
-        } else if (!isValidTokenTexturePath(requestedImagePath)) {
-            ui.notifications.info(
-                `"${itemName}" has an invalid Set Token Image path ("${requestedImagePath}"); using the default wolf art instead.`
-            );
-        } else {
-            imagePath = requestedImagePath;
-        }
-    }
-
-    await _applyTokenTexture(actor, imagePath, { size, scale });
+    const { img, size, scale } = chosenForm ?? { img: APPEARANCE_EFFECT_ICON, size: 1, scale: APPEARANCE_IMAGE_SCALE };
+    await _applyTokenTexture(actor, img, { size, scale });
 
     const data = {
         name: 'Hybrid Form — Appearance',
@@ -391,9 +315,9 @@ async function _applyHybridFormAppearance(actor, enabledEffect, chosenForm) {
  *
  * @param {foundry.documents.Item} item - The item granting the effect being enabled.
  * @returns {Promise<{img: string, size: number, scale: number}|null|undefined>}
- *   `null` when the item has no configured forms (caller should fall back to the legacy
- *   description-marker appearance); the chosen form object; or `undefined` if the player
- *   cancelled the picker dialog (caller should abort the whole toggle).
+ *   `null` when the item has no configured forms (the caller uses the default wolf art); the
+ *   chosen form object; or `undefined` if the player cancelled the picker dialog (caller should
+ *   abort the whole toggle).
  */
 async function _resolveFormChoice(item) {
     const forms = getForms(item)
