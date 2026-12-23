@@ -54,18 +54,32 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.damage.dice",
-            "type": "add",
-            "value": "1d4",
-            "priority": null,
-            "phase": "initial"
+            "type": "bonus",
+            "phase": "initial",
+            "identifier": "hybrid-form",
+            "priority": 20,
+            "affects": "roll",
+            "damageType": null,
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": "1",
+              "dice": "d4",
+              "bonus": "0"
+            }
           },
           {
-            "key": "system.bonuses.roll.dice",
-            "type": "add",
-            "value": "1d4",
-            "priority": null,
-            "phase": "initial"
+            "type": "bonus",
+            "phase": "initial",
+            "identifier": "hybrid-form",
+            "priority": 20,
+            "affects": "damage",
+            "damageType": null,
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": "1",
+              "dice": "d4",
+              "bonus": "0"
+            }
           }
         ],
         "duration": {

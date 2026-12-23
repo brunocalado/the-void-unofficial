@@ -21,7 +21,7 @@ export const ORDER_OF_THE_LYCAN_FLAG = 'orderOfTheLycan';
  * Flag key (under this module's scope) marking the Active Effect this module
  * creates on the actor to drive the Hybrid Form token light. Lets the module
  * find and replace/remove its own effect without touching the subclass's own
- * tiered Hybrid Form gameplay effects.
+ * Hybrid Form gameplay effect.
  * @type {string}
  */
 export const HYBRID_FORM_APPEARANCE_FLAG = 'hybridFormAppearance';
@@ -37,16 +37,14 @@ export const HYBRID_FORM_APPEARANCE_FLAG = 'hybridFormAppearance';
 export const HYBRID_FORM_TOKEN_SNAPSHOT_FLAG = 'hybridFormTextureSnapshot';
 
 /**
- * Names of the Active Effects that represent the Hybrid Form: the base form and the two
- * upgrades that replace it. Used to recognise the effects (see `hybrid-form.js`) and, in turn,
- * which "feature" items are Hybrid Form tiers (see `hybrid-form-sheet.js`'s automatic
- * `flags.core.sheetClass` assignment) — shared here so both stay in sync with the same list.
- * @type {string[]}
+ * Identifier of the Hybrid Form bonus. The effect that carries it is the form itself, and the
+ * `bonusAdjustment` changes of Feral Empowerment and Apex Hunter aim at it to raise its die.
+ * @type {string}
  */
-export const HYBRID_FORM_EFFECT_NAMES = ['Hybrid Form', 'Hybrid Form - Feral', 'Hybrid Form - Apex Hunter'];
+export const HYBRID_FORM_BONUS_ID = 'hybrid-form';
 
 /**
- * Flag key (under this module's scope) storing a Hybrid Form tier item's configured
+ * Flag key (under this module's scope) storing the Hybrid Form item's configured
  * token appearances: an array of exactly {@link HYBRID_FORM_FORMS_MAX} slots, each
  * either `null` (empty) or `{img, size, scale}`. Authored via the "Forms" tab this
  * module adds to the item's sheet.

@@ -15,25 +15,22 @@
   },
   "effects": [
     {
-      "_id": "Bs30remPTCTrXfUM",
-      "name": "Hybrid Form - Feral",
+      "_id": "I7LOMqxZDnsT84ik",
+      "name": "Feral Empowerment",
       "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
       "type": "base",
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.damage.dice",
-            "type": "add",
-            "value": "1d6",
+            "type": "bonusAdjustment",
+            "phase": "initial",
+            "identifier": "hybrid-form",
             "priority": null,
-            "phase": "initial"
-          },
-          {
-            "key": "system.bonuses.roll.dice",
-            "type": "add",
-            "value": "1d6",
-            "priority": null,
-            "phase": "initial"
+            "change": {
+              "type": "dice",
+              "mode": "upgrade",
+              "value": "d6"
+            }
           }
         ],
         "duration": {
@@ -43,17 +40,9 @@
         "rangeDependence": null,
         "stacking": null,
         "targetDispositions": [],
-        "conditionals": [
-          {
-            "type": "actionType",
-            "actionTypes": [
-              "action"
-            ],
-            "traits": []
-          }
-        ]
+        "conditionals": []
       },
-      "disabled": true,
+      "disabled": false,
       "start": {
         "combat": null,
         "combatant": null,
@@ -88,7 +77,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "_key": "!items.effects!GXYbLE8fG6fmGvFE.Bs30remPTCTrXfUM"
+      "_key": "!items.effects!GXYbLE8fG6fmGvFE.I7LOMqxZDnsT84ik"
     }
   ],
   "ownership": {

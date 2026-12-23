@@ -11,28 +11,19 @@ import {
     ORDER_OF_THE_LYCAN_FLAG,
     HYBRID_FORM_APPEARANCE_FLAG,
     HYBRID_FORM_TOKEN_SNAPSHOT_FLAG,
-    HYBRID_FORM_EFFECT_NAMES,
     NICE_SHEETS_ID
 } from './constants.js';
-import { escapeHtml, sendStyledChatMessage, resolveCharacterActor } from './helpers.js';
+import { escapeHtml, isHybridFormEffect, sendStyledChatMessage, resolveCharacterActor } from './helpers.js';
 import { getForms } from './hybrid-form-forms.js';
 import { promptFormChoice } from './hybrid-form-dialog.js';
-
-/**
- * Rank of each subclass feature tier, matching the `featureState` counter the Daggerheart
- * system keeps on a subclass item (1 = foundation, 2 = +specialization, 3 = +mastery).
- * @type {Record<string, number>}
- */
-const FEATURE_TIERS = { foundation: 1, specialization: 2, mastery: 3 };
 
 /** @type {string} Icon shown on the transform button. Font Awesome has no `fa-wolf`; this brand glyph is a wolf head. */
 const WOLF_ICON_CLASS = 'fa-brands fa-wolf-pack-battalion';
 
 /**
  * Marker authors write into a Hybrid Form item's description to declare the token
- * image for that tier, e.g. `Set Token Image with {{{modules/the-void-unofficial/tokens/wolf.webp}}}`.
- * Keeping the image out of code lets each tier (base/Feral/Apex Hunter) show a
- * different portrait just by editing the compendium item's description.
+ * image, e.g. `Set Token Image with {{{modules/the-void-unofficial/tokens/wolf.webp}}}`.
+ * Keeping the image out of code lets it change just by editing the item's description.
  * @type {RegExp}
  */
 const TOKEN_IMAGE_MARKER = /Set Token Image with\s*\{\{\{(.+?)\}\}\}/i;
@@ -50,8 +41,8 @@ const APPEARANCE_IMAGE_SCALE = 1.5;
 
 /**
  * Icon shown on the Hybrid Form appearance effect itself (Effects tab / status icon) —
- * always this, regardless of the tier's token image. Doubles as the fallback token
- * texture (see {@link _applyHybridFormAppearance}) when a tier's item has no
+ * always this, regardless of the form's token image. Doubles as the fallback token
+ * texture (see {@link _applyHybridFormAppearance}) when the item has no
  * `Set Token Image with {{{path}}}` marker, or the marker's path is invalid: it's a
  * core Foundry icon, so it's guaranteed to exist without the module shipping its own art.
  * @type {string}
@@ -73,33 +64,38 @@ const APPEARANCE_LIGHT = {
 };
 
 /**
- * Finds the actor's Order of the Lycan subclass item. Detection is driven by the module
+ * Whether the actor has the Order of the Lycan subclass. Detection is driven by the module
  * flag rather than the item name, so a renamed or translated subclass still resolves.
- * @param {foundry.documents.Actor} actor
- * @returns {foundry.documents.Item|null}
- */
-function _getLycanSubclass(actor) {
-    return (
-        actor.items.find(
-            item => item.type === 'subclass' && item.getFlag(MODULE_ID, ORDER_OF_THE_LYCAN_FLAG) === true
-        ) ?? null
-    );
-}
-
-/**
- * Whether the actor has the Order of the Lycan subclass.
  * @param {foundry.documents.Actor} actor
  * @returns {boolean}
  */
 export function isOrderOfTheLycan(actor) {
-    return _getLycanSubclass(actor) !== null;
+    return actor.items.some(
+        item => item.type === 'subclass' && item.getFlag(MODULE_ID, ORDER_OF_THE_LYCAN_FLAG) === true
+    );
+}
+
+/**
+ * Finds the Hybrid Form Active Effect, which the subclass ships on its feature Item. V14 no
+ * longer copies transferred effects into `actor.effects` (they stay on their parent Item and are
+ * applied from there), so both the actor's own effects and each item's effects are searched.
+ *
+ * There is a single effect for every level: Feral Empowerment and Apex Hunter carry an
+ * always-on effect that raises its die, and the system drops theirs until they are unlocked.
+ *
+ * @param {foundry.documents.Actor} actor
+ * @returns {foundry.documents.ActiveEffect|null}
+ */
+function _getHybridFormEffect(actor) {
+    const effects = [...actor.effects, ...actor.items.contents.flatMap(item => [...item.effects])];
+    return effects.find(isHybridFormEffect) ?? null;
 }
 
 /**
  * Whether the actor is currently transformed into their Hybrid Form.
  *
- * Derived from the Active Effects themselves rather than tracked in a separate flag:
- * the effects are the state, so there is nothing to fall out of sync with. It also means
+ * Derived from the Active Effect itself rather than tracked in a separate flag:
+ * the effect is the state, so there is nothing to fall out of sync with. It also means
  * toggling the effect by hand on the Effects tab drives the button and the Hope/Stress
  * link exactly like the button does.
  *
@@ -107,119 +103,15 @@ export function isOrderOfTheLycan(actor) {
  * @returns {boolean}
  */
 export function isInHybridForm(actor) {
-    return _collectHybridFormEffects(actor).some(effect => !effect.disabled);
-}
-
-// ── Active Effect handling ───────────────────────────────────────
-
-/**
- * Collects every Hybrid Form Active Effect present on the actor.
- *
- * The subclass ships these effects on its feature Items. V14 no longer copies transferred
- * effects into `actor.effects` — they stay on their parent Item and are applied from there
- * — so both the actor's own effects and each item's effects have to be searched.
- *
- * @param {foundry.documents.Actor} actor
- * @returns {foundry.documents.ActiveEffect[]}
- */
-function _collectHybridFormEffects(actor) {
-    const found = [];
-
-    for (const collection of [actor.effects, ...actor.items.map(item => item.effects)]) {
-        for (const effect of collection) {
-            if (HYBRID_FORM_EFFECT_NAMES.includes(effect.name)) found.push(effect);
-        }
-    }
-
-    return found;
-}
-
-/**
- * Picks the Hybrid Form effect the character has actually unlocked.
- *
- * The Daggerheart system embeds every subclass feature item on the sheet from level 1, so
- * the mere presence of the Apex Hunter item means nothing. What gates a feature is the
- * subclass's `featureState` counter (1 = foundation, 2 = +specialization, 3 = +mastery)
- * versus the tier of the feature granting the effect. The highest unlocked tier wins, so
- * the upgrades supersede the base form as the character levels instead of stacking.
- *
- * @param {foundry.documents.Actor} actor
- * @returns {foundry.documents.ActiveEffect|null} The effect to enable, or null if none qualify.
- */
-function _getUnlockedHybridFormEffect(actor) {
-    const unlockedTier = _getLycanSubclass(actor)?.system?.featureState ?? 1;
-
-    let best = null;
-    let bestTier = 0;
-
-    for (const effect of _collectHybridFormEffects(actor)) {
-        // An effect placed directly on the actor has no granting feature; treat it as base.
-        const tier = FEATURE_TIERS[effect.parent?.system?.granter?.identifier] ?? 1;
-        if (tier <= unlockedTier && tier > bestTier) {
-            best = effect;
-            bestTier = tier;
-        }
-    }
-
-    return best;
-}
-
-/**
- * Enables the single Hybrid Form effect the character has unlocked and disables the others,
- * or disables all of them when reverting to human form.
- *
- * Each effect is embedded in its own feature Item, so the updates are grouped by parent
- * document and issued as one batched `updateDocuments` call per parent.
- *
- * @param {foundry.documents.Actor} actor
- * @param {foundry.documents.ActiveEffect|null} enabled - The effect to enable, or `null` when reverting to human form.
- * @param {{img: string, size: number, scale: number}|null} chosenForm - The Forms-tab entry the
- *   player picked (see {@link _resolveFormChoice}), or `null` to fall back to the legacy
- *   description-marker appearance. Ignored when `enabled` is `null`.
- * @returns {Promise<void>}
- */
-async function _applyHybridFormEffects(actor, enabled, chosenForm) {
-    const effects = _collectHybridFormEffects(actor);
-    if (!effects.length) {
-        ui.notifications.warn(`${actor.name} has no Hybrid Form effect to toggle.`);
-        return;
-    }
-
-    // An Item effect with `transfer: false` is never applied to the Actor and never shows up
-    // on the sheet, so enabling it would silently do nothing. Surface that as authoring
-    // feedback rather than letting the transformation look broken.
-    if (enabled && !enabled.transfer && enabled.parent instanceof foundry.documents.Item) {
-        ui.notifications.warn(
-            `"${enabled.name}" has transfer disabled, so it will not apply to ${actor.name}. Enable "Transfer to Actor" on that effect.`
-        );
-    }
-
-    const byParent = new Map();
-    for (const effect of effects) {
-        const disabled = effect !== enabled;
-        if (effect.disabled === disabled) continue;
-
-        const updates = byParent.get(effect.parent) ?? [];
-        updates.push({ _id: effect.id, disabled });
-        byParent.set(effect.parent, updates);
-    }
-
-    await Promise.all(
-        [...byParent].map(([parent, updates]) =>
-            foundry.documents.ActiveEffect.implementation.updateDocuments(updates, { parent })
-        )
-    );
-
-    await _applyHybridFormAppearance(actor, enabled, chosenForm);
+    return _getHybridFormEffect(actor)?.disabled === false;
 }
 
 // ── Token appearance (image, scale, light) ───────────────────────
 
 /**
  * Finds this module's own Hybrid Form appearance effect on the actor, if any.
- * Kept separate from the subclass's tiered gameplay effects (see
- * {@link HYBRID_FORM_EFFECT_NAMES}) so replacing or removing it never touches
- * those.
+ * Kept separate from the subclass's own gameplay effect (see
+ * {@link _getHybridFormEffect}) so replacing or removing it never touches that one.
  * @param {foundry.documents.Actor} actor
  * @returns {foundry.documents.ActiveEffect|null}
  */
@@ -306,7 +198,7 @@ function _getLiveDependentTokens(actor) {
  * Overrides every dependent token's texture (image + 1.5x scale, mirror preserved)
  * with a direct, persisted update, snapshotting each token's own current texture
  * first (once — a snapshot already present is left untouched, so re-entering
- * Hybrid Form at a different tier can't clobber it with an already-transformed
+ * Hybrid Form with another image can't clobber it with an already-transformed
  * texture).
  *
  * Unlike the light, this cannot be done through an Active Effect `token.texture.*`
@@ -417,16 +309,16 @@ async function _revertTokenTexture(actor) {
  * light once the override is gone, so — unlike the texture — no snapshot is
  * needed for it.
  *
- * When the tier's item has no Forms-tab entries configured, `chosenForm` is `null` and this
+ * When the item has no Forms-tab entries configured, `chosenForm` is `null` and this
  * falls back to the legacy description-marker behaviour: the token image always falls back
- * to {@link APPEARANCE_EFFECT_ICON} — both when the tier's item has no `Set Token Image with
+ * to {@link APPEARANCE_EFFECT_ICON} — both when the item has no `Set Token Image with
  * {{{path}}}` marker at all, and when the marker's path is set but rejected by the
  * TokenDocument schema (e.g. the shipped compendium item still has the literal `{{{path}}}`
  * placeholder, never replaced with real art). Either way Hybrid Form still visibly does
  * something instead of throwing or silently no-opping.
  *
  * @param {foundry.documents.Actor} actor
- * @param {foundry.documents.ActiveEffect|null} enabledEffect - The tier-appropriate
+ * @param {foundry.documents.ActiveEffect|null} enabledEffect - The
  *   Hybrid Form effect just enabled, or null when reverting to human form.
  * @param {{img: string, size: number, scale: number}|null} chosenForm - The Forms-tab entry
  *   the player picked (see {@link _resolveFormChoice}), or `null` to fall back to the legacy
@@ -451,7 +343,7 @@ async function _applyHybridFormAppearance(actor, enabledEffect, chosenForm) {
         size = chosenForm.size;
         scale = chosenForm.scale;
     } else {
-        // No Forms-tab entries configured for this tier's item: fall back to the legacy
+        // No Forms-tab entries configured for this item: fall back to the legacy
         // description-marker appearance, unchanged from before the Forms tab existed.
         const itemName = enabledEffect.parent?.name ?? enabledEffect.name;
         const requestedImagePath = _extractTokenImagePath(enabledEffect.parent?.system?.description);
@@ -497,7 +389,7 @@ async function _applyHybridFormAppearance(actor, enabledEffect, chosenForm) {
  * Resolved *before* any Active Effect is touched, so a cancelled dialog is a clean no-op:
  * nothing has been written yet, so there's nothing to roll back.
  *
- * @param {foundry.documents.Item} item - The tier item granting the effect being enabled.
+ * @param {foundry.documents.Item} item - The item granting the effect being enabled.
  * @returns {Promise<{img: string, size: number, scale: number}|null|undefined>}
  *   `null` when the item has no configured forms (caller should fall back to the legacy
  *   description-marker appearance); the chosen form object; or `undefined` if the player
@@ -515,32 +407,36 @@ async function _resolveFormChoice(item) {
 }
 
 /**
- * Toggles the actor in or out of Hybrid Form by flipping the matching Active Effects.
- * The effects are the single source of truth for the form, so nothing else needs writing:
- * the button and the Hope/Stress link both read back from them.
+ * Toggles the actor in or out of Hybrid Form by flipping its Active Effect.
+ * The effect is the single source of truth for the form, so nothing else needs writing:
+ * the button and the Hope/Stress link both read back from it.
  *
- * When entering Hybrid Form, the tier item's Forms-tab entries (if any) are resolved first —
+ * When entering Hybrid Form, the item's Forms-tab entries (if any) are resolved first —
  * see {@link _resolveFormChoice} — which may prompt the player with a picker dialog.
  *
  * @param {foundry.documents.Actor} actor
  * @returns {Promise<void>}
  */
 export async function toggleHybridForm(actor) {
-    if (isInHybridForm(actor)) {
-        await _applyHybridFormEffects(actor, null, null);
+    const effect = _getHybridFormEffect(actor);
+    if (!effect) {
+        ui.notifications.warn(
+            `${actor.name} has no current Hybrid Form effect. Open the Hybrid Form item and use "Refresh from Compendium".`
+        );
         return;
     }
 
-    const enabled = _getUnlockedHybridFormEffect(actor);
-    if (!enabled) {
-        ui.notifications.warn(`${actor.name} has no Hybrid Form effect to toggle.`);
+    if (!effect.disabled) {
+        await effect.update({ disabled: true });
+        await _applyHybridFormAppearance(actor, null, null);
         return;
     }
 
-    const chosenForm = await _resolveFormChoice(enabled.parent);
+    const chosenForm = await _resolveFormChoice(effect.parent);
     if (chosenForm === undefined) return; // Picker dialog cancelled — nothing has changed yet.
 
-    await _applyHybridFormEffects(actor, enabled, chosenForm);
+    await effect.update({ disabled: false });
+    await _applyHybridFormAppearance(actor, effect, chosenForm);
     await _sendEnterCostMessage(actor);
 }
 

@@ -20,7 +20,7 @@ import { escapeHtml } from './helpers.js';
  * `close()` — the same path a footer button click takes internally — which resolves `wait()`
  * through its `close` callback rather than any private/internal API.
  *
- * @param {foundry.documents.Item} item - The tier item the forms are configured on, used only for the dialog title.
+ * @param {foundry.documents.Item} item - The item the forms are configured on, used only for the dialog title.
  * @param {Array<{index: number, img: string, size: number, scale: number}>} forms - Configured (non-empty) slots.
  * @returns {Promise<{index: number, img: string, size: number, scale: number}|undefined>} The chosen form, or `undefined` if the dialog was cancelled/closed.
  */

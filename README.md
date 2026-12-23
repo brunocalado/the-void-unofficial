@@ -20,7 +20,7 @@ The module exposes a few commands on the global `Void` object. Call them from a 
 | Command | Description |
 | :--- | :--- |
 | `Void.DomainCards("Lifeblood Talisman")` | Runs the effect registered for a domain card. Each card does its own thing. *Lifeblood Talisman* posts a chat card with the talisman, which any player can drag onto their character sheet. |
-| `Void.HybridForm()` | Toggles the Order of the Lycan's Hybrid Form, the same action as the wolf button on the character sheet. While transformed, the token gets a red glow and the image, size and scale set in the **Forms** tab of the unlocked Hybrid Form item. That tab holds up to 5 forms; with more than one, the player picks which to take. With none, the token uses the image from the `Set Token Image with {{{path}}}` marker in the item's description, at 1.5x art scale. Everything reverts when toggled off. |
+| `Void.HybridForm()` | Toggles the Order of the Lycan's Hybrid Form, the same action as the wolf button on the character sheet. While transformed, the token gets a red glow and the image, size and scale set in the **Forms** tab of the Hybrid Form item. That tab holds up to 5 forms; with more than one, the player picks which to take. With none, the token uses the image from the `Set Token Image with {{{path}}}` marker in the item's description, at 1.5x art scale. Everything reverts when toggled off. |
 
 # Changelog
 

@@ -1,6 +1,7 @@
 # Unreleased
 
 - [Breaking][Changed] Requires Daggerheart 2.14.1.
+- [Changed] Hybrid Form is a single effect. Feral Empowerment and Apex Hunter raise its die by themselves.
 - [Fixed] Hybrid Form uses the 1d6 of Feral Empowerment and the 1d8 of Apex Hunter once they are unlocked.
 - [Fixed] Regeneration and Shadowed Grit work on attacks with a target, and Regeneration on critical successes.
 - [Fixed] Shadowed Grit no longer triggers on reaction rolls.

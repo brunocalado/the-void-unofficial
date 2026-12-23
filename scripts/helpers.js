@@ -6,6 +6,8 @@
  * it under the terms of the GNU General Public License version 3.
  */
 
+import { HYBRID_FORM_BONUS_ID } from './constants.js';
+
 /**
  * Shared helper functions used across the module's features.
  * Per project convention, all cross-cutting helpers live in this single file.
@@ -19,6 +21,17 @@
 export function resolveCharacterActor() {
     const actor = canvas.tokens.controlled[0]?.actor ?? game.user.character;
     return actor?.type === 'character' ? actor : null;
+}
+
+/**
+ * Whether an Active Effect is the Hybrid Form. It is recognised by its bonus rather than by its
+ * name, so a renamed or translated effect still resolves. An effect whose subtype belongs to a
+ * disabled module has no `changes`.
+ * @param {foundry.documents.ActiveEffect} effect
+ * @returns {boolean|undefined}
+ */
+export function isHybridFormEffect(effect) {
+    return effect.system.changes?.some(change => change.type === 'bonus' && change.identifier === HYBRID_FORM_BONUS_ID);
 }
 
 /**

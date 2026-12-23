@@ -15,7 +15,7 @@ import {
 } from './constants.js';
 
 /**
- * Reads a Hybrid Form tier item's configured token appearances, always returning an
+ * Reads a Hybrid Form item's configured token appearances, always returning an
  * array of exactly {@link HYBRID_FORM_FORMS_MAX} entries — missing or short data is
  * padded with `null` so callers never have to guard against a partial array.
  * @param {foundry.documents.Item} item

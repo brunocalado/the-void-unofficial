@@ -6,7 +6,8 @@
  * it under the terms of the GNU General Public License version 3.
  */
 
-import { MODULE_ID, HYBRID_FORM_DEFAULT_SIZE, HYBRID_FORM_DEFAULT_SCALE, HYBRID_FORM_EFFECT_NAMES } from './constants.js';
+import { MODULE_ID, HYBRID_FORM_DEFAULT_SIZE, HYBRID_FORM_DEFAULT_SCALE } from './constants.js';
+import { isHybridFormEffect } from './helpers.js';
 import { getForms, setForm, clearForm } from './hybrid-form-forms.js';
 
 /** @type {string} Template for the "Forms" tab this module adds to the feature sheet. */
@@ -21,27 +22,25 @@ const FORMS_TAB_TEMPLATE = `modules/${MODULE_ID}/templates/hybrid-form-forms-tab
 const VOID_FEATURE_SHEET_ID = `${MODULE_ID}.VoidFeatureSheet`;
 
 /**
- * Whether an item is a Hybrid Form tier item that does not use {@link VoidFeatureSheet} yet.
- * Detection reuses {@link HYBRID_FORM_EFFECT_NAMES}, the same list `hybrid-form.js` uses to
- * recognise these items, so it can't drift out of sync with which items are Hybrid Form tiers.
+ * Whether an item is a Hybrid Form item that does not use {@link VoidFeatureSheet} yet.
  * @param {foundry.documents.Item} item
  * @returns {boolean}
  */
 function _needsVoidSheet(item) {
     return (
         item.type === 'feature' &&
-        item.effects.some(effect => HYBRID_FORM_EFFECT_NAMES.includes(effect.name)) &&
+        item.effects.some(isHybridFormEffect) &&
         item.getFlag('core', 'sheetClass') !== VOID_FEATURE_SHEET_ID
     );
 }
 
 /**
  * Builds the updates that set Foundry's own per-document `flags.core.sheetClass` override, the
- * mechanism that scopes the "Forms" tab to the Hybrid Form items (see {@link registerVoidFeatureSheet}).
+ * mechanism that scopes the "Forms" tab to the Hybrid Form item (see {@link registerVoidFeatureSheet}).
  *
  * Applied automatically rather than left as a manual step: there is no reason a GM should have
- * to discover and use Foundry's sheet-configuration menu on three specific compendium items just
- * to get a tab this module ships.
+ * to discover and use Foundry's sheet-configuration menu on one specific compendium item just to
+ * get a tab this module ships.
  *
  * @param {Iterable<foundry.documents.Item>} items
  * @returns {object[]}
@@ -51,7 +50,7 @@ function _sheetUpdatesFor(items) {
 }
 
 /**
- * Gives a newly created Hybrid Form tier item its "Forms" tab.
+ * Gives a newly created Hybrid Form item its "Forms" tab.
  * @param {foundry.documents.Item} item
  * @returns {Promise<void>}
  */
@@ -63,7 +62,7 @@ export async function ensureVoidFeatureSheet(item) {
 }
 
 /**
- * Gives every Hybrid Form tier item embedded in an actor its "Forms" tab, in one update.
+ * Gives every Hybrid Form item embedded in an actor its "Forms" tab, in one update.
  * @param {foundry.documents.Actor} actor
  * @returns {Promise<void>}
  */
@@ -94,8 +93,8 @@ export async function ensureVoidFeatureSheetsInWorld() {
  * appearances. Registered with `makeDefault: false`: it never becomes the sheet for
  * ordinary feature items — only a document that explicitly opts in via Foundry's own
  * per-document `flags.core.sheetClass` override picks it up. {@link ensureVoidFeatureSheet}
- * and its siblings set that flag on the Hybrid Form tier items (base/Feral/Apex Hunter); every
- * other feature item in the game keeps using the system's stock sheet.
+ * and its siblings set that flag on the Hybrid Form item; every other feature item in the game
+ * keeps using the system's stock sheet.
  *
  * Must run from this module's `init` hook, after the system's own `init` hook has already
  * populated `game.system.api` (systems load before modules, so ordering is guaranteed).
