@@ -6,6 +6,7 @@
 - [Fixed] Power Through Pain can spend its tokens.
 - [Fixed] Divine Commander deals magic damage.
 - [Fixed] Theurgy uses Knowledge as its Spellcast trait.
+- [Fixed] With two GMs connected, only one of them registers the Blood domain and sets up the Hybrid Form items.
 
 # 1.5.0
 

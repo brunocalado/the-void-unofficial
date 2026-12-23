@@ -6,6 +6,7 @@
  * it under the terms of the GNU General Public License version 3.
  */
 
+import { MODULE_ID } from './constants.js';
 import { escapeHtml } from './helpers.js';
 
 /**
@@ -43,7 +44,7 @@ export async function promptFormChoice(item, forms) {
 
     await foundry.applications.api.DialogV2.wait({
         window: { title: `${item.name} — Choose a Form` },
-        classes: ['the-void-unofficial', 'void-hybrid-form-picker'],
+        classes: [MODULE_ID, 'void-hybrid-form-picker'],
         content,
         // DialogV2 requires at least one entry here (confirmed live: `new DialogV2({buttons: []})`
         // throws "You must define at least one entry in config.buttons") — but the window's own

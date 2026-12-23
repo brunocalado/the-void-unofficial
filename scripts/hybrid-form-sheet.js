@@ -21,47 +21,71 @@ const FORMS_TAB_TEMPLATE = `modules/${MODULE_ID}/templates/hybrid-form-forms-tab
 const VOID_FEATURE_SHEET_ID = `${MODULE_ID}.VoidFeatureSheet`;
 
 /**
- * Ensures a Hybrid Form tier item (base/Feral/Apex Hunter) uses {@link VoidFeatureSheet} instead
- * of the system's stock feature sheet, by setting Foundry's own per-document
- * `flags.core.sheetClass` override — the mechanism that scopes the "Forms" tab to just these
- * items (see {@link registerVoidFeatureSheet}).
+ * Whether an item is a Hybrid Form tier item that does not use {@link VoidFeatureSheet} yet.
+ * Detection reuses {@link HYBRID_FORM_EFFECT_NAMES}, the same list `hybrid-form.js` uses to
+ * recognise these items, so it can't drift out of sync with which items are Hybrid Form tiers.
+ * @param {foundry.documents.Item} item
+ * @returns {boolean}
+ */
+function _needsVoidSheet(item) {
+    return (
+        item.type === 'feature' &&
+        item.effects.some(effect => HYBRID_FORM_EFFECT_NAMES.includes(effect.name)) &&
+        item.getFlag('core', 'sheetClass') !== VOID_FEATURE_SHEET_ID
+    );
+}
+
+/**
+ * Builds the updates that set Foundry's own per-document `flags.core.sheetClass` override, the
+ * mechanism that scopes the "Forms" tab to the Hybrid Form items (see {@link registerVoidFeatureSheet}).
  *
  * Applied automatically rather than left as a manual step: there is no reason a GM should have
  * to discover and use Foundry's sheet-configuration menu on three specific compendium items just
- * to get a tab this module ships. Detection reuses {@link HYBRID_FORM_EFFECT_NAMES}, the same
- * list `hybrid-form.js` uses to recognise these items, so it can't drift out of sync with which
- * items actually are Hybrid Form tiers.
+ * to get a tab this module ships.
  *
+ * @param {Iterable<foundry.documents.Item>} items
+ * @returns {object[]}
+ */
+function _sheetUpdatesFor(items) {
+    return [...items].filter(_needsVoidSheet).map(item => ({ _id: item.id, 'flags.core.sheetClass': VOID_FEATURE_SHEET_ID }));
+}
+
+/**
+ * Gives a newly created Hybrid Form tier item its "Forms" tab.
  * @param {foundry.documents.Item} item
  * @returns {Promise<void>}
  */
 export async function ensureVoidFeatureSheet(item) {
-    // Only the GM writes this: every GM client would otherwise race to set the same flag, and a
-    // player may not hold UPDATE permission on an item that isn't theirs.
-    if (!game.user.isGM) return;
-    if (item.type !== 'feature') return;
-    if (!item.effects.some(effect => HYBRID_FORM_EFFECT_NAMES.includes(effect.name))) return;
-    if (item.getFlag('core', 'sheetClass') === VOID_FEATURE_SHEET_ID) return;
-
+    // One GM writes for the table: every GM client would otherwise race to set the same flag, and
+    // a player may not hold UPDATE permission on an item that isn't theirs.
+    if (!game.user.isActiveGM || !_needsVoidSheet(item)) return;
     await item.setFlag('core', 'sheetClass', VOID_FEATURE_SHEET_ID);
 }
 
 /**
- * Sweeps every item already in the world (actors' embedded items and world-level items) and
- * applies {@link ensureVoidFeatureSheet} to each. Compendium packs are deliberately left alone —
- * this module never writes compendium source data, per this repo's convention.
+ * Gives every Hybrid Form tier item embedded in an actor its "Forms" tab, in one update.
+ * @param {foundry.documents.Actor} actor
+ * @returns {Promise<void>}
+ */
+export async function ensureVoidFeatureSheetsOnActor(actor) {
+    if (!game.user.isActiveGM) return;
+    const updates = _sheetUpdatesFor(actor.items);
+    if (updates.length) await actor.updateEmbeddedDocuments('Item', updates);
+}
+
+/**
+ * Sweeps every item already in the world (actors' embedded items and world-level items).
+ * Compendium packs are deliberately left alone: this module never writes compendium source data.
  *
- * Run once from the `ready` hook to fix up Hybrid Form items that existed before this module
- * gained the "Forms" tab (e.g. characters imported, or built, before this update). Newly created
- * items are covered separately by the `createItem` hook calling {@link ensureVoidFeatureSheet}
- * directly.
+ * Run once from the `ready` hook, on the active GM's client only, to fix up Hybrid Form items that
+ * existed before this module gained the "Forms" tab. Newly created items are covered by the
+ * `createItem` and `createActor` hooks.
  * @returns {Promise<void>}
  */
 export async function ensureVoidFeatureSheetsInWorld() {
-    if (!game.user.isGM) return;
-
-    const items = [...game.items, ...game.actors.contents.flatMap(actor => [...actor.items])];
-    for (const item of items) await ensureVoidFeatureSheet(item);
+    const updates = _sheetUpdatesFor(game.items);
+    if (updates.length) await foundry.documents.Item.implementation.updateDocuments(updates);
+    for (const actor of game.actors) await ensureVoidFeatureSheetsOnActor(actor);
 }
 
 /**
@@ -69,20 +93,16 @@ export async function ensureVoidFeatureSheetsInWorld() {
  * item sheet that adds one more tab ("Forms") for configuring up to 5 Hybrid Form token
  * appearances. Registered with `makeDefault: false`: it never becomes the sheet for
  * ordinary feature items — only a document that explicitly opts in via Foundry's own
- * per-document `flags.core.sheetClass` override picks it up. That flag is set by hand on
- * the Hybrid Form tier items (base/Feral/Apex Hunter); every other feature item in the
- * game keeps using the system's stock sheet.
+ * per-document `flags.core.sheetClass` override picks it up. {@link ensureVoidFeatureSheet}
+ * and its siblings set that flag on the Hybrid Form tier items (base/Feral/Apex Hunter); every
+ * other feature item in the game keeps using the system's stock sheet.
  *
  * Must run from this module's `init` hook, after the system's own `init` hook has already
  * populated `game.system.api` (systems load before modules, so ordering is guaranteed).
  * @returns {void}
  */
 export function registerVoidFeatureSheet() {
-    const FeatureSheet = game.system?.api?.applications?.sheets?.items?.Feature;
-    if (!FeatureSheet) {
-        console.warn(`${MODULE_ID} | Daggerheart's Feature sheet was not found on game.system.api; the Hybrid Form "Forms" tab will not be available.`);
-        return;
-    }
+    const FeatureSheet = game.system.api.applications.sheets.items.Feature;
 
     class VoidFeatureSheet extends FeatureSheet {
         /** @inheritdoc */

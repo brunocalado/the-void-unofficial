@@ -1,3 +1,11 @@
+/*!
+ * Void for Daggerheart
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 /** @type {string} The module's unique identifier, mirrored from module.json. */
 export const MODULE_ID = 'the-void-unofficial';
 

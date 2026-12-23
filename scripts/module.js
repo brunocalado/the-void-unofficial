@@ -1,7 +1,20 @@
+/*!
+ * Void for Daggerheart
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 import * as VoidFeatures from './features.js';
 import { MODULE_ID } from './constants.js';
 import { onRenderActorSheet as onRenderHybridForm, onPreUpdateActor } from './hybrid-form.js';
-import { registerVoidFeatureSheet, ensureVoidFeatureSheet, ensureVoidFeatureSheetsInWorld } from './hybrid-form-sheet.js';
+import {
+    registerVoidFeatureSheet,
+    ensureVoidFeatureSheet,
+    ensureVoidFeatureSheetsOnActor,
+    ensureVoidFeatureSheetsInWorld
+} from './hybrid-form-sheet.js';
 
 console.log(`${MODULE_ID} | Module JS Loaded`);
 
@@ -33,13 +46,13 @@ Hooks.on('createItem', item => {
 // its Hybrid Form items already present. This hook covers that path directly, so a freshly
 // imported/created actor doesn't need a page reload before its "Forms" tab appears.
 Hooks.on('createActor', actor => {
-    Promise.all([...actor.items].map(ensureVoidFeatureSheet)).catch(err =>
+    ensureVoidFeatureSheetsOnActor(actor).catch(err =>
         console.error(`${MODULE_ID} | Failed to set Hybrid Form's sheet class on a newly created actor's items.`, err)
     );
 });
 
-Hooks.on('ready', async () => {
-    if (game.system.id !== 'daggerheart') return;
+Hooks.once('ready', async () => {
+    if (!game.user.isActiveGM) return;
     await registerVoidDomains();
     await ensureVoidFeatureSheetsInWorld();
 });

@@ -188,7 +188,7 @@ async function _applyHybridFormEffects(actor, enabled, chosenForm) {
     // An Item effect with `transfer: false` is never applied to the Actor and never shows up
     // on the sheet, so enabling it would silently do nothing. Surface that as authoring
     // feedback rather than letting the transformation look broken.
-    if (enabled && !enabled.transfer && enabled.parent instanceof Item) {
+    if (enabled && !enabled.transfer && enabled.parent instanceof foundry.documents.Item) {
         ui.notifications.warn(
             `"${enabled.name}" has transfer disabled, so it will not apply to ${actor.name}. Enable "Transfer to Actor" on that effect.`
         );
@@ -206,7 +206,7 @@ async function _applyHybridFormEffects(actor, enabled, chosenForm) {
 
     await Promise.all(
         [...byParent].map(([parent, updates]) =>
-            ActiveEffect.implementation.updateDocuments(updates, { parent })
+            foundry.documents.ActiveEffect.implementation.updateDocuments(updates, { parent })
         )
     );
 
@@ -255,7 +255,7 @@ function _extractTokenImagePath(description) {
 function _isValidTokenTexturePath(path) {
     // DataField#validate resolves to `undefined` on success and a DataModelValidationFailure
     // instance on failure — never `null` — so the comparison must be against `undefined`.
-    return TokenDocument.schema.getField('texture.src').validate(path) === undefined;
+    return foundry.documents.TokenDocument.schema.getField('texture.src').validate(path) === undefined;
 }
 
 /**
@@ -361,7 +361,9 @@ async function _applyTokenTexture(actor, imagePath, { size = 1, scale = APPEARAN
     }
 
     await Promise.all(
-        [...byScene].map(([scene, updates]) => TokenDocument.implementation.updateDocuments(updates, { parent: scene }))
+        [...byScene].map(([scene, updates]) =>
+            foundry.documents.TokenDocument.implementation.updateDocuments(updates, { parent: scene })
+        )
     );
 }
 
@@ -396,7 +398,9 @@ async function _revertTokenTexture(actor) {
     }
 
     await Promise.all(
-        [...byScene].map(([scene, updates]) => TokenDocument.implementation.updateDocuments(updates, { parent: scene }))
+        [...byScene].map(([scene, updates]) =>
+            foundry.documents.TokenDocument.implementation.updateDocuments(updates, { parent: scene })
+        )
     );
 }
 
@@ -688,7 +692,7 @@ async function _sendBeastWithinMessage(actor, gained, marked) {
  */
 export function onRenderActorSheet(app, element) {
     const actor = app.document ?? app.actor ?? app.object;
-    if (!(actor instanceof Actor) || actor.type !== 'character') return;
+    if (!(actor instanceof foundry.documents.Actor) || actor.type !== 'character') return;
 
     // Remove anything injected on a previous render before deciding whether to rebuild it.
     element.querySelector('.void-hybrid-form-toggle')?.remove();
@@ -744,7 +748,7 @@ function _buildTransformButton(actor, editable) {
     // No `data-action`: the sheet's ApplicationV2 dispatcher would look for a handler it
     // does not own. The listener below is bound directly instead.
     button.type = 'button';
-    button.className = `the-void-unofficial void-hybrid-form-toggle${active ? ' active' : ''}`;
+    button.className = `${MODULE_ID} void-hybrid-form-toggle${active ? ' active' : ''}`;
     button.ariaPressed = String(active);
     button.dataset.tooltip = active ? 'Hybrid Form — revert to human form' : 'Hybrid Form — transform';
     button.innerHTML = `<i class="${WOLF_ICON_CLASS}" inert></i>`;

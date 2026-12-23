@@ -1,3 +1,11 @@
+/*!
+ * Void for Daggerheart
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 /**
  * Shared helper functions used across the module's features.
  * Per project convention, all cross-cutting helpers live in this single file.
@@ -53,12 +61,13 @@ export function buildStyledChatCard({ title, body, borderColor = '#C9A060' }) {
  * Sends a chat message using the module's styled card, speaking as the given actor.
  * @param {foundry.documents.Actor} actor - The actor to speak as.
  * @param {{title: string, body: string, borderColor?: string}} cardOptions
- * @returns {Promise<ChatMessage>}
+ * @returns {Promise<foundry.documents.ChatMessage>}
  */
 export async function sendStyledChatMessage(actor, cardOptions) {
-    return ChatMessage.create({
+    const { ChatMessage } = foundry.documents;
+    return ChatMessage.implementation.create({
         user: game.user.id,
-        speaker: ChatMessage.getSpeaker({ actor }),
+        speaker: ChatMessage.implementation.getSpeaker({ actor }),
         content: buildStyledChatCard(cardOptions),
         style: CONST.CHAT_MESSAGE_STYLES.OTHER
     });
