@@ -28,8 +28,8 @@
         "id": "daggerheart",
         "type": "system",
         "compatibility": {
-          "minimum": "2.10.11",
-          "verified": "2.10.11"
+          "minimum": "2.14.1",
+          "verified": "2.14.1"
         }
       }
     ]

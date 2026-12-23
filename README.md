@@ -7,7 +7,7 @@ An unofficial, fan-made module with the same content published at [https://www.d
 
 # Installation
 
-Requires Foundry VTT v14 and the Daggerheart system 2.10.11 or later. In **Add-on Modules**, click **Install Module** and paste this manifest link:
+Requires Foundry VTT v14 and the Daggerheart system 2.14.1 or later. In **Add-on Modules**, click **Install Module** and paste this manifest link:
 
 ```js
 https://github.com/brunocalado/the-void-unofficial/releases/latest/download/module.json
