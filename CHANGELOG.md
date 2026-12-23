@@ -1,3 +1,7 @@
+# Unreleased
+
+- [Fixed] Hybrid Form uses the 1d6 of Feral Empowerment and the 1d8 of Apex Hunter once they are unlocked.
+
 # 1.5.0
 
 - works with the [Nice Sheets](https://github.com/brunocalado/dh-nice-sheets) character sheet: the Hybrid Form button now shows there, next to Hope, in the sheet's own style; while transformed, the Hope track turns red and a red aura fills the sheet

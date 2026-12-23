@@ -154,7 +154,7 @@ function _getUnlockedHybridFormEffect(actor) {
 
     for (const effect of _collectHybridFormEffects(actor)) {
         // An effect placed directly on the actor has no granting feature; treat it as base.
-        const tier = FEATURE_TIERS[effect.parent?.system?.identifier] ?? 1;
+        const tier = FEATURE_TIERS[effect.parent?.system?.granter?.identifier] ?? 1;
         if (tier <= unlockedTier && tier > bestTier) {
             best = effect;
             bestTier = tier;
