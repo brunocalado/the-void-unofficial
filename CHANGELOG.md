@@ -1,8 +1,10 @@
 # Unreleased
 
 - [Breaking][Changed] Requires Daggerheart 2.15.0.
-- [Breaking][Changed] The first time a GM opens the world, Regeneration and Shadowed Grit are replaced with the new versions on every character. Edits made to those features are lost; edits to other items are not.
+- [Breaking][Changed] The first time a GM opens the world, Regeneration, Shadowed Grit and Power Through Pain are replaced with the new versions on every character. Edits made to those features are lost; edits to other items are not.
+- [Changed] Power Through Pain is an option in the attack's damage dialog, where the player picks how many tokens to spend, instead of a separate damage button.
 - [Fixed] Regeneration and Shadowed Grit work again when a target is selected.
+- [Fixed] Power Through Pain rolls 1d6 for each token spent instead of a single 1d6.
 
 # 1.6.0
 

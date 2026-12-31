@@ -15,9 +15,9 @@
       "icon": ""
     },
     "actions": {
-      "lM3138p3FH8d5aEB": {
-        "type": "damage",
-        "_id": "lM3138p3FH8d5aEB",
+      "GRQeuFNep8BNiXM5": {
+        "type": "effect",
+        "_id": "GRQeuFNep8BNiXM5",
         "systemPath": "actions",
         "baseAction": false,
         "description": "",
@@ -34,62 +34,19 @@
           }
         ],
         "areas": [],
-        "cost": [
-          {
-            "scalable": true,
-            "key": "resource",
-            "value": 1,
-            "itemId": "nzz41ObX6ZxHIyZp",
-            "step": 1,
-            "consumeOnSuccess": false
-          }
-        ],
+        "cost": [],
         "uses": {
           "value": null,
           "max": "",
           "recovery": null,
           "consumeOnSuccess": false
         },
-        "damage": {
-          "main": {
-            "applyTo": "hitPoints",
-            "resultBased": false,
-            "value": {
-              "multiplier": "flat",
-              "flatMultiplier": 1,
-              "dice": "d6",
-              "bonus": null,
-              "custom": {
-                "enabled": true,
-                "formula": "@scaled6"
-              }
-            },
-            "valueAlt": {
-              "multiplier": "flat",
-              "flatMultiplier": 1,
-              "dice": "d6",
-              "bonus": null,
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              }
-            },
-            "base": false,
-            "type": [
-              "magical"
-            ],
-            "includeBase": false,
-            "direct": false,
-            "groupAttack": null
-          },
-          "resources": {}
-        },
+        "effects": [],
         "target": {
-          "type": "any",
+          "type": "self",
           "amount": null
         },
-        "effects": [],
-        "name": "Use Token",
+        "name": "Power Through Pain",
         "range": ""
       }
     },
@@ -108,7 +65,96 @@
     }
   },
   "_id": "nzz41ObX6ZxHIyZp",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Power Through Pain",
+      "type": "ephemeral",
+      "system": {
+        "changes": [
+          {
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "identifier": "power-through-pain",
+            "damageType": null,
+            "value": {
+              "multiplier": "custom",
+              "custom": "@scaled6",
+              "flatMultiplier": "0",
+              "dice": "d6",
+              "bonus": "0"
+            }
+          }
+        ],
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "attack",
+              "spellcast"
+            ],
+            "traits": []
+          }
+        ],
+        "costs": [
+          {
+            "type": "resource",
+            "value": 1,
+            "scalable": true,
+            "step": 1,
+            "max": null
+          }
+        ],
+        "availableAtMainRoll": false,
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "_id": "fEpsmjMjsMZZ4Rgq",
+      "img": "modules/the-void-unofficial/images/blood-hunter-logo.webp",
+      "disabled": false,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "daggerheart",
+        "systemVersion": "2.15.0",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!nzz41ObX6ZxHIyZp.fEpsmjMjsMZZ4Rgq"
+    }
+  ],
   "sort": 0,
   "ownership": {
     "default": 0,

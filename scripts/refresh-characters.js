@@ -51,10 +51,12 @@ const REVISIONS = [
         'UXD91Ovmi6jgGMbC', // Ghostly Protectors
         '5jgF2jDcmid2Yp2f' // Deathly Warrior
     ]),
-    // Roll targets no longer carry their actor in Daggerheart 2.15.0.
+    // In Daggerheart 2.15.0 roll targets no longer carry their actor, and the damage of an action
+    // no longer scales with the cost the player picks.
     new Set([
         'H8iGhoEsLwbhmUjb', // Regeneration
-        '8EGGJmnqPBs9CrO9' // Shadowed Grit
+        '8EGGJmnqPBs9CrO9', // Shadowed Grit
+        'nzz41ObX6ZxHIyZp' // Power Through Pain
     ])
 ];
 
