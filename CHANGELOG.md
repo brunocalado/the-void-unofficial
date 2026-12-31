@@ -1,4 +1,4 @@
-# Unreleased
+# 1.6.1
 
 - [Breaking][Changed] Requires Daggerheart 2.15.0.
 - [Breaking][Changed] The first time a GM opens the world, Regeneration, Shadowed Grit and Power Through Pain are replaced with the new versions on every character. Edits made to those features are lost; edits to other items are not.
