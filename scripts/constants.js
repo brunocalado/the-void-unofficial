@@ -69,11 +69,17 @@ export const HYBRID_FORM_DEFAULT_SCALE = 1;
 export const VOID_FEATURE_SHEET_ID = `${MODULE_ID}.VoidFeatureSheet`;
 
 /**
- * Hidden world setting recording that the characters of this world already got the features that
- * changed with Daggerheart 2.14.1 (see `refresh-characters.js`).
+ * Hidden world setting written by version 1.6.0 only, when the refresh ran a single time. It is
+ * still read, never written: true means the world already had the first revision.
  * @type {string}
  */
 export const CHARACTERS_REFRESHED_SETTING = 'charactersRefreshed';
+
+/**
+ * Hidden world setting: how many of the revisions in `refresh-characters.js` this world has had.
+ * @type {string}
+ */
+export const CHARACTERS_REVISION_SETTING = 'charactersRevision';
 
 /**
  * Id of the "Daggerheart: Nice Sheets" module. Its character sheet carries this id as a class on

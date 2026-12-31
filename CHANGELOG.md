@@ -1,3 +1,9 @@
+# Unreleased
+
+- [Breaking][Changed] Requires Daggerheart 2.15.0.
+- [Breaking][Changed] The first time a GM opens the world, Regeneration and Shadowed Grit are replaced with the new versions on every character. Edits made to those features are lost; edits to other items are not.
+- [Fixed] Regeneration and Shadowed Grit work again when a target is selected.
+
 # 1.6.0
 
 - [Breaking][Changed] Requires Daggerheart 2.14.1.

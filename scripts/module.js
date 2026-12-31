@@ -7,7 +7,7 @@
  */
 
 import * as VoidFeatures from './features.js';
-import { MODULE_ID, CHARACTERS_REFRESHED_SETTING } from './constants.js';
+import { MODULE_ID, CHARACTERS_REFRESHED_SETTING, CHARACTERS_REVISION_SETTING } from './constants.js';
 import { onRenderActorSheet as onRenderHybridForm, onPreUpdateActor } from './hybrid-form.js';
 import {
     registerVoidFeatureSheet,
@@ -30,6 +30,12 @@ Hooks.once('init', () => {
         config: false,
         type: Boolean,
         default: false
+    });
+    game.settings.register(MODULE_ID, CHARACTERS_REVISION_SETTING, {
+        scope: 'world',
+        config: false,
+        type: Number,
+        default: 0
     });
 
     registerVoidFeatureSheet();
